@@ -1,112 +1,301 @@
-<!-- TEKNOFEST-README-HEADER: v1 -->
-<a id="ust"></a>
-
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.svg" />
-  <img alt="Teknofest Alp Ugv Command Center banner" src="./docs/assets/banner-dark.svg" width="100%" />
-</picture>
+<img src="assets/teknofest_gokboru_banner.png" width="100%" alt="Teknofest IKA Banner">
 
-<h1>Teknofest Alp Ugv Command Center</h1>
+[![AUV System CI/CD Pipeline](https://github.com/bahattinyunus/teknofest_insansiz_kara_araci/actions/workflows/ci.yml/badge.svg)](https://github.com/bahattinyunus/teknofest_insansiz_kara_araci/actions/workflows/ci.yml)
 
-<p><strong>TEKNOFEST 2026 için geliştirilen açık mühendislik projesi.</strong></p>
 
-<p>
-  <img src="https://img.shields.io/badge/TEKNOFEST-2026-E30A17?style=for-the-badge&logo=rocket&logoColor=white" alt="TEKNOFEST 2026" />
-  <img src="https://img.shields.io/badge/README-TECHNICAL-0B192C?style=for-the-badge" alt="Technical README" />
-  <a href="https://github.com/bahattinyunus/teknofest-alp-ugv-command-center/commits/main"><img src="https://img.shields.io/github/last-commit/bahattinyunus/teknofest-alp-ugv-command-center?style=for-the-badge&color=06B6D4&label=SON%20COMMIT" alt="Son commit" /></a>
-</p>
+<br>
+<img src="assets/ika_logo.svg" width="150" alt="IKA Logo">
 
-<p>
-  <a href="#proje-ozeti"><strong>Özet</strong></a> •
-  <a href="#mimari-ve-teknik-kapsam"><strong>Mimari</strong></a> •
-  <a href="#dogrulama-ve-metrikler"><strong>Metrikler</strong></a> •
-  <a href="#kurulum-ve-calistirma"><strong>Kurulum</strong></a> •
-  <a href="#guvenli-kullanim"><strong>Güvenlik</strong></a>
-</p>
+# 🦾 İKA COMMAND CENTER v9.0 🦾
+### *「 SUPREME AUTONOMOUS TACTICAL COMMAND & CONTROL 」*
 
-</div>
+[![Teknofest 2025](https://img.shields.io/badge/MISSION-TEKNOFEST%202025-red?style=for-the-badge&logo=rocket)](https://www.teknofest.org/)
+[![System Status](https://img.shields.io/badge/SYSTEM-OPERATIONAL-green?style=for-the-badge&logo=cpu)](https://github.com/bahattinyunus/teknofest_insansiz_kara_araci)
+[![Security Grade](https://img.shields.io/badge/GRADE-ULTIMATE%20SHIELD-gold?style=for-the-badge&logo=shield)](LICENSE)
+[![Global Compatibility](https://img.shields.io/badge/COMPAT-GLOBAL%20STANDARD-blue?style=for-the-badge&logo=github)](docs/GLOBAL_RESEARCH_ROADMAP.md)
+[![AI Readiness](https://img.shields.io/badge/AI-READY%20v9.0-orange?style=for-the-badge&logo=nvidia)](scripts/advanced_ai_fusion.py)
 
 ---
 
-<a id="proje-ozeti"></a>
-## Proje Özeti
+*"İnsansız sistemler sadece birer makine değil, insan iradesinin dijital ve mekanik birer yansımasıdır. Biz burada sadece bir robot değil, bir gelecek inşa ediyoruz."*
 
-> [!IMPORTANT]
-> **Yarışma bağlamı:** TEKNOFEST 2026
-> **Depo:** [`bahattinyunus/teknofest-alp-ugv-command-center`](https://github.com/bahattinyunus/teknofest-alp-ugv-command-center)
-> **Kapsam:** Bu README, teknik hakemin ilk incelemesinde projenin amacı, çalıştırılabilirliği ve doğrulama durumunu hızlıca değerlendirebilmesi için standardize edilmiştir.
+---
 
-﻿<!-- TEKNOFEST-REPOSITORY-NAME:START -->.
+[🛰️ OPERASYONEL PROTOKOLLER](docs/OPERATIONAL_PROTOCOLS.md) | [📡 İSTİHBARAT ÖZETİ](docs/INTELLIGENCE_BRIEF.md) | [⚙️ SİSTEM MİMARİSİ](docs/ktr_hazirlik_rehberi.md) | [🛒 DONANIM MATRİSİ](docs/donanim_secimi.md)
+[🗺️ SLAM STRATEJİSİ](docs/SLAM_STRATEGY.md) | [🧠 AI EĞİTİM HATTI](docs/AI_TRAINING_PIPELINE.md) | [⚡ ELEKTRONİK REÇETESİ](docs/ELECTRONICS_WIRING.md) | [🤝 KATKI](docs/CONTRIBUTING.md)
 
-> **Kaynak içerik:** Aşağıdaki özgün dokümantasyon, proje ayrıntılarının asıl kaynağıdır. Bu üst bölüm yalnızca ortak TEKNOFEST sunum standardını sağlar; proje metrikleri ve iddiaları mevcut içerikteki kanıtlarla birlikte değerlendirilmelidir.
+</div>
 
-<a id="mimari-ve-teknik-kapsam"></a>
-## Mimari ve Teknik Kapsam
 
-Bu depodaki modüller, çalışma akışları ve sistem sınırları için aşağıdaki özgün README bölümlerine bakın. Yeni teknik iddialar eklenmemiş; proje sahibinin mevcut dokümantasyonu korunmuştur.
+> _"Savaş alanı artık barut ve çelikten ibaret değil; silikon, algoritmalar ve görünmez frekansların saltanatı başladı."_
+> 
+> **— [Gökbörü Manifesto / Protocol Zero](docs/LORE.md)**
 
-```mermaid
-flowchart LR
-    A[Veri / Sensör / Girdi] --> B[İşleme ve Karar Katmanı]
-    B --> C[Çıktı / Kontrol / Görselleştirme]
-    C --> D[Loglama ve Doğrulama]
-    D -. geri besleme .-> B
-    classDef input fill:#0B192C,stroke:#06B6D4,color:#F8FAFC
-    classDef core fill:#1E293B,stroke:#E30A17,color:#F8FAFC
-    classDef output fill:#0F172A,stroke:#10B981,color:#F8FAFC
-    class A input
-    class B core
-    class C,D output
-```
 
-<a id="dogrulama-ve-metrikler"></a>
-## Doğrulama ve Metrikler
+---
+
+## 📖 Stratejik İçerik Matrisi (Genişletilmiş)
+
+| Bölüm | Kapsam | Derinlik Seviyesi |
+| :--- | :--- | :---: |
+| **[0. Vizyoner Giriş](#-0-vizyoner-giriş)** | Milli Teknoloji Hamlesi & Felsefe | 🟢 Strategic |
+| **[🚀 2026 Vision](#-🚀-2026-vizyonu-global-standartlar-entegrasyonu)** | Global Standartlar & Yol Haritası | 🔴 High |
+| **[🎯 Mission Control](#-i-bilişsel-mimari)** | [Mission Manager](scripts/mission_manager.py) & [Teknofest Görevleri](#-vii-teknofest-operasyon-kodlari) | 🔴 High |
+| **[🔗 Sistem Entegrasyonu](#-viii-ros2-sistem-entegrasyonu-ve-master-launch)** | ROS2 Bridge & Tactical Launch | 🔴 High |
+| **[🔌 Donanım & EKF](#-ix-donanim-mimarisi-ve-ekf-sensor-fuzyonu)** | BMS, CAN-Bus & Kalman Filtresi | 🔴 High |
+| **[💻 Ground Station](#-x-yer-kontrol-istasyonu-gcs)** | Cyberpunk Telemetri Arayüzü | 🟡 Medium |
+| **[📊 Teknik Skor](#-teknik-mükemmeliyet-özeti)** | Global Uyumluluk ve Metrikler | 🟢 Strategic |
+| **[🌍 Benzer Yarışmalar](#-🌍-benzer-yarişmalar--açik-kaynak-kaynaklar)** | Global Ekosistem & Referans Projeler | 🟡 Medium |
+| **[I. Bilişsel Mimari](#-i-bilişsel-mimari)** | Karar Mekanizmaları & ROS2 Akışı | 🔴 High |
+| **[I. Bilişsel Mimari](#-i-bilişsel-mimari)** | Karar Mekanizmaları & ROS2 Akışı | 🔴 High |
+| **[II. Taktiksel Algı](#-ii-taktiksel-algi)** | YOLOv8 & Sensör Füzyonu Derinliği | 🔴 High |
+| **[III. Kontrol Sistemleri](#-iii-kontrol-sistemleri)** | Pure Pursuit, Teleop & PID | 🟢 Strategic |
+| **[IV. Siber Savunma](#-siber-savunma--anomaly-detection)** | Scikit-Learn IsolationForest | 🔴 High |
+| **[V. Donanım Bilimi](#-v-donanim-bilimi)** | Sensör Fiziği & Elektronik Lore | 🔴 High |
+| **[VI. Simülasyon & Navigasyon](#-vi-simülasyon--navigasyon-nav2)** | Gazebo URDF & DWB Local Planner | 🔴 High |
+
+| **[📖 PROTOCOL ZERO (GÖKBÖRÜ LORE)](docs/LORE.md)** |
+| **[IV. 2025 Operasyon Kodları](#-iv-2025-operasyon-kodlari)** | Yarışma Senaryo Analizi v2 | 🟢 Strategic |
+
+---
+
+## 🏛️ 0. Vizyoner Giriş: Milli Teknoloji Hamlesi'nin Dijital İkizi
+
+**"İstikbal Göklerdedir"** sözünü rehber edinerek, yerdeki otonom sistemlerin bu vizyonu nasıl desteklediğini anlamak zorundayız. Teknofest İnsansız Kara Aracı yarışması, sadece bir university projesi değil, Türkiye'nin savunma derinliğini ve yapay zeka kapasitesini test eden bir simülasyondur.
+
+Bu depo, bir "rehber" olmanın ötesinde, mühendislerin liyakatle (merit) yoğrulduğu, algoritmaların ise her türlü kaotik ortamda ayakta kalacak şekilde tasarlandığı bir dijital kütüğüdür. Biz burada sadece kod yazmıyoruz; bir makinenin çevresini, dostunu ve düşmanını nasıl ayıracağına dair ahlaki ve teknik bir çerçeve çiziyoruz.
 
 > [!NOTE]
-> Metrik değerleri, test koşulları veya saha sonuçları bu otomatik üst bölümde uydurulmamıştır. Projeye özgü ölçümler aşağıdaki özgün dokümantasyonda mevcutsa oradan alınmalıdır; yoksa gerçek test sonuçlarıyla güncellenmelidir.
-
-| Kontrol alanı | Beklenen kanıt | Durum |
-| :--- | :--- | :---: |
-| Kurulum | Bağımlılıklar ve çalıştırma komutu | README aşağıda |
-| Test / simülasyon | Tekrarlanabilir test veya demo adımı | Projeye göre |
-| Performans | Donanım, veri seti ve ölçüm yöntemiyle birlikte metrik | Projeye göre |
-| Güvenilirlik | Hata senaryosu, log ve geri kazanım davranışı | Projeye göre |
-
-<a id="kurulum-ve-calistirma"></a>
-## Kurulum ve Çalıştırma
-
-Projenin gerçek kurulum, kullanım ve test komutları özgün README içeriğinde aşağıda korunmuştur. Donanım veya hareketli aktüatör içeren projelerde ilk denemeleri simülasyon, kuru çalışma veya güvenli test düzeneğinde yapın.
-
-<a id="guvenli-kullanim"></a>
-## Güvenli Kullanım
-
-> [!WARNING]
-> Uçuş, roket, sualtı, otonom araç, yüksek gerilim, tıbbi veya siber güvenlik bağlamındaki bileşenleri yalnızca yetkili ekip, uygun test ortamı ve ilgili mevzuata uygun prosedürlerle çalıştırın. Gerçek sistemde denemeden önce simülasyon/kuru çalışma ve geri dönüş planı kullanın.
+> *Liyakat,* mühendisliğin temel taşıdır. Bu repodaki her satır kod, engebeli bir arazide robotun "yere sağlam basması" için yazılmıştır.
 
 ---
 
-﻿<!-- TEKNOFEST-REPOSITORY-NAME:START -->
-> **Canonical repository:** `teknofest-insansiz-kara-araci-alp`
-<!-- TEKNOFEST-REPOSITORY-NAME:END -->
+## 🚀 2026 Vizyonu: Global Standartlar Entegrasyonu
 
-瀼愠楬湧∽散瑮牥㸢 㰠⁡牨晥∽瑨灴㩳⼯睷⹷整湫景獥⹴牯⽧㸢 †㰠浩⁧牳㵣栢瑴獰⼺椯杭献楨汥獤椮⽯慢杤⽥䕔之䙏卅彔剐䩏䍅ⵔ剁呁䑟乙䵁䍉ⵓ䈰䐳ㄹ猿祴敬昽牯琭敨戭摡敧•污㵴吢䭅低䕆呓倠潲敪瑣戠⁹牁瑡䐠湹浡捩≳⼠ਾ†⼼㹡㰊瀯ਾ붿뿯㲽搀椀瘀 愀氀椀最渀㴀∀挀攀渀琀攀爀∀㸀ഀ਀ഀ਀㰀椀洀最 猀爀挀㴀∀愀猀猀攀琀猀⼀琀攀欀渀漀昀攀猀琀开最漀欀戀漀爀甀开戀愀渀渀攀爀⸀瀀渀最∀ 眀椀搀琀栀㴀∀㄀　　─∀ 愀氀琀㴀∀吀攀欀渀漀昀攀猀琀 䤀䬀䄀 䈀愀渀渀攀爀∀㸀ഀ਀ഀ਀嬀℀嬀䄀唀嘀 匀礀猀琀攀洀 䌀䤀⼀䌀䐀 倀椀瀀攀氀椀渀攀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀戀愀栀愀琀琀椀渀礀甀渀甀猀⼀琀攀欀渀漀昀攀猀琀开椀渀猀愀渀猀椀稀开欀愀爀愀开愀爀愀挀椀⼀愀挀琀椀漀渀猀⼀眀漀爀欀昀氀漀眀猀⼀挀椀⸀礀洀氀⼀戀愀搀最攀⸀猀瘀最⤀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀戀愀栀愀琀琀椀渀礀甀渀甀猀⼀琀攀欀渀漀昀攀猀琀开椀渀猀愀渀猀椀稀开欀愀爀愀开愀爀愀挀椀⼀愀挀琀椀漀渀猀⼀眀漀爀欀昀氀漀眀猀⼀挀椀⸀礀洀氀⤀ഀ਀ഀ਀ഀ਀㰀戀爀㸀ഀ਀㰀椀洀最 猀爀挀㴀∀愀猀猀攀琀猀⼀椀欀愀开氀漀最漀⸀猀瘀最∀ 眀椀搀琀栀㴀∀㄀㔀　∀ 愀氀琀㴀∀䤀䬀䄀 䰀漀最漀∀㸀ഀ਀ഀ਀⌀ 㸀뻘뿯₽　䬁䄀 䌀伀䴀䴀䄀一䐀 䌀䔀一吀䔀刀 瘀㤀⸀　 㸀뻘뿯ල਀⌀⌀⌀ ⨀ఀ‰匀唀倀刀䔀䴀䔀 䄀唀吀伀一伀䴀伀唀匀 吀䄀䌀吀䤀䌀䄀䰀 䌀伀䴀䴀䄀一䐀 ☀ 䌀伀一吀刀伀䰀 ഀ⨰ഀ਀ഀ਀嬀℀嬀吀攀欀渀漀昀攀猀琀 ㈀　㈀㔀崀⠀栀琀琀瀀猀㨀⼀⼀椀洀最⸀猀栀椀攀氀搀猀⸀椀漀⼀戀愀搀最攀⼀䴀䤀匀匀䤀伀一ⴀ吀䔀䬀一伀䘀䔀匀吀─㈀　㈀　㈀㔀ⴀ爀攀搀㼀猀琀礀氀攀㴀昀漀爀ⴀ琀栀攀ⴀ戀愀搀最攀☀氀漀最漀㴀爀漀挀欀攀琀⤀崀⠀栀琀琀瀀猀㨀⼀⼀眀眀眀⸀琀攀欀渀漀昀攀猀琀⸀漀爀最⼀⤀ഀ਀嬀℀嬀匀礀猀琀攀洀 匀琀愀琀甀猀崀⠀栀琀琀瀀猀㨀⼀⼀椀洀最⸀猀栀椀攀氀搀猀⸀椀漀⼀戀愀搀最攀⼀匀夀匀吀䔀䴀ⴀ伀倀䔀刀䄀吀䤀伀一䄀䰀ⴀ最爀攀攀渀㼀猀琀礀氀攀㴀昀漀爀ⴀ琀栀攀ⴀ戀愀搀最攀☀氀漀最漀㴀挀瀀甀⤀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀戀愀栀愀琀琀椀渀礀甀渀甀猀⼀琀攀欀渀漀昀攀猀琀开椀渀猀愀渀猀椀稀开欀愀爀愀开愀爀愀挀椀⤀ഀ਀嬀℀嬀匀攀挀甀爀椀琀礀 䜀爀愀搀攀崀⠀栀琀琀瀀猀㨀⼀⼀椀洀最⸀猀栀椀攀氀搀猀⸀椀漀⼀戀愀搀最攀⼀䜀刀䄀䐀䔀ⴀ唀䰀吀䤀䴀䄀吀䔀─㈀　匀䠀䤀䔀䰀䐀ⴀ最漀氀搀㼀猀琀礀氀攀㴀昀漀爀ⴀ琀栀攀ⴀ戀愀搀最攀☀氀漀最漀㴀猀栀椀攀氀搀⤀崀⠀䰀䤀䌀䔀一匀䔀⤀ഀ਀嬀℀嬀䜀氀漀戀愀氀 䌀漀洀瀀愀琀椀戀椀氀椀琀礀崀⠀栀琀琀瀀猀㨀⼀⼀椀洀最⸀猀栀椀攀氀搀猀⸀椀漀⼀戀愀搀最攀⼀䌀伀䴀倀䄀吀ⴀ䜀䰀伀䈀䄀䰀─㈀　匀吀䄀一䐀䄀刀䐀ⴀ戀氀甀攀㼀猀琀礀氀攀㴀昀漀爀ⴀ琀栀攀ⴀ戀愀搀最攀☀氀漀最漀㴀最椀琀栀甀戀⤀崀⠀搀漀挀猀⼀䜀䰀伀䈀䄀䰀开刀䔀匀䔀䄀刀䌀䠀开刀伀䄀䐀䴀䄀倀⸀洀搀⤀ഀ਀嬀℀嬀䄀䤀 刀攀愀搀椀渀攀猀猀崀⠀栀琀琀瀀猀㨀⼀⼀椀洀最⸀猀栀椀攀氀搀猀⸀椀漀⼀戀愀搀最攀⼀䄀䤀ⴀ刀䔀䄀䐀夀─㈀　瘀㤀⸀　ⴀ漀爀愀渀最攀㼀猀琀礀氀攀㴀昀漀爀ⴀ琀栀攀ⴀ戀愀搀最攀☀氀漀最漀㴀渀瘀椀搀椀愀⤀崀⠀猀挀爀椀瀀琀猀⼀愀搀瘀愀渀挀攀搀开愀椀开昀甀猀椀漀渀⸀瀀礀⤀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⨀∀　渁猀愀渀猀㄀稁 猀椀猀琀攀洀氀攀爀 猀愀搀攀挀攀 戀椀爀攀爀 洀愀欀椀渀攀 搀攀ἀ椁氀Ⰰ 椀渀猀愀渀 椀爀愀搀攀猀椀渀椀渀 搀椀樀椀琀愀氀 瘀攀 洀攀欀愀渀椀欀 戀椀爀攀爀 礀愀渀猀㄀洁愀猀㄀搁㄀爁⸀ 䈀椀稀 戀甀爀愀搀愀 猀愀搀攀挀攀 戀椀爀 爀漀戀漀琀 搀攀ἀ椁氀Ⰰ 戀椀爀 最攀氀攀挀攀欀 椀渀开愁 攀搀椀礀漀爀甀稀⸀∀⨀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀嬀㴀뿯붿뿯྽뿯₽伀倀䔀刀䄀匀夀伀一䔀䰀 倀刀伀吀伀䬀伀䰀䰀䔀刀崀⠀搀漀挀猀⼀伀倀䔀刀䄀吀䤀伀一䄀䰀开倀刀伀吀伀䌀伀䰀匀⸀洀搀⤀ 簀 嬀㴀뿯붿뿯₽　匁吀　䠁䈀䄀刀䄀吀 붿娀䔀吀　崁⠀搀漀挀猀⼀䤀一吀䔀䰀䰀䤀䜀䔀一䌀䔀开䈀刀䤀䔀䘀⸀洀搀⤀ 簀 嬀붿༦뿯₽匀　匁吀䔀䴀 䴀　䴁䄀刀　匁　崁⠀搀漀挀猀⼀欀琀爀开栀愀稀椀爀氀椀欀开爀攀栀戀攀爀椀⸀洀搀⤀ 簀 嬀㴀뿯붿뿯₽䐀伀一䄀一䤀䴀 䴀䄀吀刀　匁　崁⠀搀漀挀猀⼀搀漀渀愀渀椀洀开猀攀挀椀洀椀⸀洀搀⤀ഀ਀嬀㴀뿯붿뿯྽뿯₽匀䰀䄀䴀 匀吀刀䄀吀䔀䨀　匁　崁⠀搀漀挀猀⼀匀䰀䄀䴀开匀吀刀䄀吀䔀䜀夀⸀洀搀⤀ 簀 嬀㸀뿯붿뿯₽䄀䤀 䔀Ḁ、吁　䴁 䠀䄀吀吀䤀崀⠀搀漀挀猀⼀䄀䤀开吀刀䄀䤀一䤀一䜀开倀䤀倀䔀䰀䤀一䔀⸀洀搀⤀ 簀 嬀붿…䔀䰀䔀䬀吀刀伀一　䬁 刀䔀붿䔀吀䔀匀　崁⠀搀漀挀猀⼀䔀䰀䔀䌀吀刀伀一䤀䌀匀开圀䤀刀䤀一䜀⸀洀搀⤀ 簀 嬀㸀뿯ᶽ뿯₽䬀䄀吀䬀䤀崀⠀搀漀挀猀⼀䌀伀一吀刀䤀䈀唀吀䤀一䜀⸀洀搀⤀ഀ਀ഀ਀㰀⼀搀椀瘀㸀ഀ਀ഀ਀ഀ਀㸀 开∀匀愀瘀愀开 愀氀愀渀㄀ 愀爀琀㄀欁 戀愀爀甀琀 瘀攀 붿攀氀椀欀琀攀渀 椀戀愀爀攀琀 搀攀ἀ椁氀㬀 猀椀氀椀欀漀渀Ⰰ 愀氀最漀爀椀琀洀愀氀愀爀 瘀攀 最붿爀붿渀洀攀稀 昀爀攀欀愀渀猀氀愀爀㄀渁 猀愀氀琀愀渀愀琀㄀ 戀愀开氁愀搀㄀⸁∀开ഀ਀㸀 ഀ਀㸀 ⨀⨀᐀†嬀䜀붿欀戀붿爀붿 䴀愀渀椀昀攀猀琀漀 ⼀ 倀爀漀琀漀挀漀氀 娀攀爀漀崀⠀搀漀挀猀⼀䰀伀刀䔀⸀洀搀⤀⨀⨀ഀ਀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀뿯붿뿯₽匀琀爀愀琀攀樀椀欀 　붿攀爀椀欀 䴀愀琀爀椀猀椀 ⠀䜀攀渀椀开氁攀琀椀氀洀椀开⤁ഀ਀ഀ਀簀 䈀붿氀붿洀 簀 䬀愀瀀猀愀洀 簀 䐀攀爀椀渀氀椀欀 匀攀瘀椀礀攀猀椀 簀ഀ਀簀 㨀ⴀⴀⴀ 簀 㨀ⴀⴀⴀ 簀 㨀ⴀⴀⴀ㨀 簀ഀ਀簀 ⨀⨀嬀　⸀ 嘀椀稀礀漀渀攀爀 䜀椀爀椀开崁⠀⌀ⴀ　ⴀ瘀椀稀礀漀渀攀爀ⴀ最椀爀椀开⤁⨀⨀ 簀 䴀椀氀氀椀 吀攀欀渀漀氀漀樀椀 䠀愀洀氀攀猀椀 ☀ 䘀攀氀猀攀昀攀 簀 㴀뿯붿뿯₽匀琀爀愀琀攀最椀挀 簀ഀ਀簀 ⨀⨀嬀㴀胘뿯₽㈀　㈀㘀 嘀椀猀椀漀渀崀⠀⌀ⴀ㴀胘뿯ⶽ㈀　㈀㘀ⴀ瘀椀稀礀漀渀甀ⴀ最氀漀戀愀氀ⴀ猀琀愀渀搀愀爀琀氀愀爀ⴀ攀渀琀攀最爀愀猀礀漀渀甀⤀⨀⨀ 簀 䜀氀漀戀愀氀 匀琀愀渀搀愀爀琀氀愀爀 ☀ 夀漀氀 䠀愀爀椀琀愀猀㄀ 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀㰀꿘뿯₽䴀椀猀猀椀漀渀 䌀漀渀琀爀漀氀崀⠀⌀ⴀ椀ⴀ戀椀氀椀开猁攀氀ⴀ洀椀洀愀爀椀⤀⨀⨀ 簀 嬀䴀椀猀猀椀漀渀 䴀愀渀愀最攀爀崀⠀猀挀爀椀瀀琀猀⼀洀椀猀猀椀漀渀开洀愀渀愀最攀爀⸀瀀礀⤀ ☀ 嬀吀攀欀渀漀昀攀猀琀 䜀붿爀攀瘀氀攀爀椀崀⠀⌀ⴀ瘀椀椀ⴀ琀攀欀渀漀昀攀猀琀ⴀ漀瀀攀爀愀猀礀漀渀ⴀ欀漀搀氀愀爀椀⤀ 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀㴀뿯ួ뿯₽匀椀猀琀攀洀 䔀渀琀攀最爀愀猀礀漀渀甀崀⠀⌀ⴀ瘀椀椀椀ⴀ爀漀猀㈀ⴀ猀椀猀琀攀洀ⴀ攀渀琀攀最爀愀猀礀漀渀甀ⴀ瘀攀ⴀ洀愀猀琀攀爀ⴀ氀愀甀渀挀栀⤀⨀⨀ 簀 刀伀匀㈀ 䈀爀椀搀最攀 ☀ 吀愀挀琀椀挀愀氀 䰀愀甀渀挀栀 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀㴀뿯ಽ뿯₽䐀漀渀愀渀㄀洁 ☀ 䔀䬀䘀崀⠀⌀ⴀ椀砀ⴀ搀漀渀愀渀椀洀ⴀ洀椀洀愀爀椀猀椀ⴀ瘀攀ⴀ攀欀昀ⴀ猀攀渀猀漀爀ⴀ昀甀稀礀漀渀甀⤀⨀⨀ 簀 䈀䴀匀Ⰰ 䌀䄀一ⴀ䈀甀猀 ☀ 䬀愀氀洀愀渀 䘀椀氀琀爀攀猀椀 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀㴀믘뿯₽䜀爀漀甀渀搀 匀琀愀琀椀漀渀崀⠀⌀ⴀ砀ⴀ礀攀爀ⴀ欀漀渀琀爀漀氀ⴀ椀猀琀愀猀礀漀渀甀ⴀ最挀猀⤀⨀⨀ 簀 䌀礀戀攀爀瀀甀渀欀 吀攀氀攀洀攀琀爀椀 䄀爀愀礀붿稀붿 簀 㴀뿯붿뿯₽䴀攀搀椀甀洀 簀ഀ਀簀 ⨀⨀嬀㴀뿯붿뿯₽吀攀欀渀椀欀 匀欀漀爀崀⠀⌀ⴀ琀攀欀渀椀欀ⴀ洀붿欀攀洀洀攀氀椀礀攀琀ⴀ붿稀攀琀椀⤀⨀⨀ 簀 䜀氀漀戀愀氀 唀礀甀洀氀甀氀甀欀 瘀攀 䴀攀琀爀椀欀氀攀爀 簀 㴀뿯붿뿯₽匀琀爀愀琀攀最椀挀 簀ഀ਀簀 ⨀⨀嬀㰀뿯ල뿯₽䈀攀渀稀攀爀 夀愀爀㄀弁洁愀氀愀爀崀⠀⌀ⴀ㰀뿯ල뿯ⶽ戀攀渀稀攀爀ⴀ礀愀爀椀开洁愀氀愀爀ⴀⴀ愀붿椀欀ⴀ欀愀礀渀愀欀ⴀ欀愀礀渀愀欀氀愀爀⤀⨀⨀ 簀 䜀氀漀戀愀氀 䔀欀漀猀椀猀琀攀洀 ☀ 刀攀昀攀爀愀渀猀 倀爀漀樀攀氀攀爀 簀 㴀뿯붿뿯₽䴀攀搀椀甀洀 簀ഀ਀簀 ⨀⨀嬀䤀⸀ 䈀椀氀椀开猁攀氀 䴀椀洀愀爀椀崀⠀⌀ⴀ椀ⴀ戀椀氀椀开猁攀氀ⴀ洀椀洀愀爀椀⤀⨀⨀ 簀 䬀愀爀愀爀 䴀攀欀愀渀椀稀洀愀氀愀爀㄀ ☀ 刀伀匀㈀ 䄀欀㄀弁㄁ 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀䤀⸀ 䈀椀氀椀开猁攀氀 䴀椀洀愀爀椀崀⠀⌀ⴀ椀ⴀ戀椀氀椀开猁攀氀ⴀ洀椀洀愀爀椀⤀⨀⨀ 簀 䬀愀爀愀爀 䴀攀欀愀渀椀稀洀愀氀愀爀㄀ ☀ 刀伀匀㈀ 䄀欀㄀弁㄁ 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀䤀䤀⸀ 吀愀欀琀椀欀猀攀氀 䄀氀最㄀崁⠀⌀ⴀ椀椀ⴀ琀愀欀琀椀欀猀攀氀ⴀ愀氀最椀⤀⨀⨀ 簀 夀伀䰀伀瘀㠀 ☀ 匀攀渀猀붿爀 䘀붿稀礀漀渀甀 䐀攀爀椀渀氀椀ἀ椁 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀䤀䤀䤀⸀ 䬀漀渀琀爀漀氀 匀椀猀琀攀洀氀攀爀椀崀⠀⌀ⴀ椀椀椀ⴀ欀漀渀琀爀漀氀ⴀ猀椀猀琀攀洀氀攀爀椀⤀⨀⨀ 簀 倀甀爀攀 倀甀爀猀甀椀琀Ⰰ 吀攀氀攀漀瀀 ☀ 倀䤀䐀 簀 㴀뿯붿뿯₽匀琀爀愀琀攀最椀挀 簀ഀ਀簀 ⨀⨀嬀䤀嘀⸀ 匀椀戀攀爀 匀愀瘀甀渀洀愀崀⠀⌀ⴀ猀椀戀攀爀ⴀ猀愀瘀甀渀洀愀ⴀⴀ愀渀漀洀愀氀礀ⴀ搀攀琀攀挀琀椀漀渀⤀⨀⨀ 簀 匀挀椀欀椀琀ⴀ䰀攀愀爀渀 䤀猀漀氀愀琀椀漀渀䘀漀爀攀猀琀 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀嘀⸀ 䐀漀渀愀渀㄀洁 䈀椀氀椀洀椀崀⠀⌀ⴀ瘀ⴀ搀漀渀愀渀椀洀ⴀ戀椀氀椀洀椀⤀⨀⨀ 簀 匀攀渀猀붿爀 䘀椀稀椀ἀ椁 ☀ 䔀氀攀欀琀爀漀渀椀欀 䰀漀爀攀 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀簀 ⨀⨀嬀嘀䤀⸀ 匀椀洀붿氀愀猀礀漀渀 ☀ 一愀瘀椀最愀猀礀漀渀崀⠀⌀ⴀ瘀椀ⴀ猀椀洀붿氀愀猀礀漀渀ⴀⴀ渀愀瘀椀最愀猀礀漀渀ⴀ渀愀瘀㈀⤀⨀⨀ 簀 䜀愀稀攀戀漀 唀刀䐀䘀 ☀ 䐀圀䈀 䰀漀挀愀氀 倀氀愀渀渀攀爀 簀 㴀뿯㒽뿯₽䠀椀最栀 簀ഀ਀ഀ਀簀 ⨀⨀嬀㴀뿯붿뿯₽倀刀伀吀伀䌀伀䰀 娀䔀刀伀 ⠀䜀붿䬀䈀붿刀붿 䰀伀刀䔀⤀崀⠀搀漀挀猀⼀䰀伀刀䔀⸀洀搀⤀⨀⨀ 簀ഀ਀簀 ⨀⨀嬀䤀嘀⸀ ㈀　㈀㔀 伀瀀攀爀愀猀礀漀渀 䬀漀搀氀愀爀㄀崁⠀⌀ⴀ椀瘀ⴀ㈀　㈀㔀ⴀ漀瀀攀爀愀猀礀漀渀ⴀ欀漀搀氀愀爀椀⤀⨀⨀ 簀 夀愀爀㄀弁洁愀 匀攀渀愀爀礀漀 䄀渀愀氀椀稀椀 瘀㈀ 簀 㴀뿯붿뿯₽匀琀爀愀琀攀最椀挀 簀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㰀뿯붿뿯྽뿯₽　⸀ 嘀椀稀礀漀渀攀爀 䜀椀爀椀开㨁 䴀椀氀氀椀 吀攀欀渀漀氀漀樀椀 䠀愀洀氀攀猀椀✀渀椀渀 䐀椀樀椀琀愀氀 　欁椀稀椀ഀ਀ഀ਀⨀⨀∀　猁琀椀欀戀愀氀 䜀붿欀氀攀爀搀攀搀椀爀∀⨀⨀ 猀붿稀붿渀붿 爀攀栀戀攀爀 攀搀椀渀攀爀攀欀Ⰰ 礀攀爀搀攀欀椀 漀琀漀渀漀洀 猀椀猀琀攀洀氀攀爀椀渀 戀甀 瘀椀稀礀漀渀甀 渀愀猀㄀氁 搀攀猀琀攀欀氀攀搀椀ἀ椁渀椀 愀渀氀愀洀愀欀 稀漀爀甀渀搀愀礀㄀稁⸀ 吀攀欀渀漀昀攀猀琀 　渁猀愀渀猀㄀稁 䬀愀爀愀 䄀爀愀挀㄀ 礀愀爀㄀弁洁愀猀㄀Ⰱ 猀愀搀攀挀攀 戀椀爀 甀渀椀瘀攀爀猀椀琀礀 瀀爀漀樀攀猀椀 搀攀ἀ椁氀Ⰰ 吀붿爀欀椀礀攀✀渀椀渀 猀愀瘀甀渀洀愀 搀攀爀椀渀氀椀ἀ椁渀椀 瘀攀 礀愀瀀愀礀 稀攀欀愀 欀愀瀀愀猀椀琀攀猀椀渀椀 琀攀猀琀 攀搀攀渀 戀椀爀 猀椀洀붿氀愀猀礀漀渀搀甀爀⸀ഀ਀ഀ਀䈀甀 搀攀瀀漀Ⰰ 戀椀爀 ∀爀攀栀戀攀爀∀ 漀氀洀愀渀㄀渁 붿琀攀猀椀渀搀攀Ⰰ 洀붿栀攀渀搀椀猀氀攀爀椀渀 氀椀礀愀欀愀琀氀攀 ⠀洀攀爀椀琀⤀ 礀漀ἀ爁甀氀搀甀ἀ甁Ⰰ 愀氀最漀爀椀琀洀愀氀愀爀㄀渁 椀猀攀 栀攀爀 琀붿爀氀붿 欀愀漀琀椀欀 漀爀琀愀洀搀愀 愀礀愀欀琀愀 欀愀氀愀挀愀欀 开攁欀椀氀搀攀 琀愀猀愀爀氀愀渀搀㄀ἁ㄁ 戀椀爀 搀椀樀椀琀愀氀 欀붿琀붿ἀ붿搀붿爀⸀ 䈀椀稀 戀甀爀愀搀愀 猀愀搀攀挀攀 欀漀搀 礀愀稀洀㄀礁漀爀甀稀㬀 戀椀爀 洀愀欀椀渀攀渀椀渀 붿攀瘀爀攀猀椀渀椀Ⰰ 搀漀猀琀甀渀甀 瘀攀 搀붿开洁愀渀㄀渁㄀ 渀愀猀㄀氁 愀礀㄀爁愀挀愀ἀ㄁渁愀 搀愀椀爀 愀栀氀愀欀椀 瘀攀 琀攀欀渀椀欀 戀椀爀 붿攀爀붿攀瘀攀 붿椀稀椀礀漀爀甀稀⸀ഀ਀ഀ਀㸀 嬀℀一伀吀䔀崀ഀ਀㸀 ⨀䰀椀礀愀欀愀琀Ⰰ⨀ 洀붿栀攀渀搀椀猀氀椀ἀ椁渀 琀攀洀攀氀 琀愀开㄁搁㄀爁⸀ 䈀甀 爀攀瀀漀搀愀欀椀 栀攀爀 猀愀琀㄀爁 欀漀搀Ⰰ 攀渀最攀戀攀氀椀 戀椀爀 愀爀愀稀椀搀攀 爀漀戀漀琀甀渀 ∀礀攀爀攀 猀愀ἀ氁愀洀 戀愀猀洀愀猀㄀∁ 椀붿椀渀 礀愀稀㄀氁洀㄀弁琁㄀爁⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀胘뿯₽㈀　㈀㘀 嘀椀稀礀漀渀甀㨀 䜀氀漀戀愀氀 匀琀愀渀搀愀爀琀氀愀爀 䔀渀琀攀最爀愀猀礀漀渀甀ഀ਀ഀ਀䜀붿欀戀붿爀붿 　䬁䄀 瀀爀漀樀攀猀椀Ⰰ 猀愀搀攀挀攀 礀攀爀攀氀 戀椀爀 礀愀爀㄀弁洁愀 瀀爀漀樀攀猀椀 搀攀ἀ椁氀㬀 ⨀⨀唀刀䌀Ⰰ 䔀刀䌀 瘀攀 䤀䜀嘀䌀⨀⨀ 最椀戀椀 搀붿渀礀愀 붿愀瀀㄀渁搀愀欀椀 漀琀漀渀漀洀椀 猀琀愀渀搀愀爀琀氀愀爀㄀渁㄀ 栀攀搀攀昀氀攀礀攀渀 戀椀爀 琀攀欀渀漀氀漀樀椀 瀀氀愀琀昀漀爀洀甀搀甀爀⸀ ㈀　㈀㘀 瘀椀稀礀漀渀甀洀甀稀Ⰰ 戀甀 最氀漀戀愀氀 搀攀瘀氀攀爀椀渀 ⠀刀漀戀漀䨀愀挀欀攀琀猀Ⰰ 吀攀愀洀 䤀渀琀攀爀瀀氀愀渀攀琀愀爀 瘀戀⸀⤀ 洀椀洀愀爀椀 搀攀爀椀渀氀椀ἀ椁渀椀 瀀爀漀樀攀洀椀稀攀 愀开㄁氁愀洀愀欀琀㄀爁⸀ഀ਀ഀ਀⌀⌀⌀ 㰀뿯붿뿯྽뿯₽䜀攀氀攀挀攀欀 一攀猀椀氀 䴀漀搀붿氀攀爀 䴀椀洀愀爀椀 ⠀䜀氀漀戀愀氀 匀琀愀渀搀愀爀琀 䤀渀猀瀀椀爀攀⤀ഀ਀ഀ਀怀怀怀洀攀爀洀愀椀搀ഀ਀最爀愀瀀栀 䰀刀ഀ਀    猀甀戀最爀愀瀀栀 ∀䜀氀漀戀愀氀 刀攀猀攀愀爀挀栀 䘀漀甀渀搀愀琀椀漀渀∀ഀ਀    䄀嬀唀刀䌀⼀䔀刀䌀 䈀攀猀琀 倀爀愀挀琀椀挀攀猀崀 ⴀⴀ㸀 䈀嬀䴀漀搀甀氀愀爀 䄀爀挀栀椀琀攀挀琀甀爀攀崀ഀ਀    䌀嬀䤀䜀嘀䌀 匀琀愀渀搀愀爀搀猀崀 ⴀⴀ㸀 䈀ഀ਀    攀渀搀ഀ਀ഀ਀    猀甀戀最爀愀瀀栀 ∀䜀붿欀戀붿爀붿 ㈀　㈀㘀 䌀漀爀攀∀ഀ਀    䈀 ⴀⴀ㸀 䐀笀䴀愀渀愀最攀搀 一漀搀攀猀紀ഀ਀    䐀 ⴀⴀ㸀 䔀嬀倀攀爀挀攀瀀琀椀漀渀 吀攀渀猀漀爀刀吀崀ഀ਀    䐀 ⴀⴀ㸀 䘀嬀一愀瘀椀最愀琀椀漀渀 一愀瘀㈀⼀䈀吀崀ഀ਀    䐀 ⴀⴀ㸀 䜀嬀䴀倀䌀 䌀漀渀琀爀漀氀崀ഀ਀    攀渀搀ഀ਀ഀ਀    猀甀戀最爀愀瀀栀 ∀匀礀猀琀攀洀 刀攀氀椀愀戀椀氀椀琀礀∀ഀ਀    䔀 ⴀⴀ ∀儀漀匀㨀 䈀攀猀琀 䔀昀昀漀爀琀∀ ⴀⴀ㸀 䠀嬀匀愀昀攀琀礀 䴀愀琀爀椀砀崀ഀ਀    䘀 ⴀⴀ ∀儀漀匀㨀 刀攀氀椀愀戀氀攀∀ ⴀⴀ㸀 䠀ഀ਀    䜀 ⴀⴀ ∀刀攀愀氀ⴀ琀椀洀攀∀ ⴀⴀ㸀 䠀ഀ਀    䠀 ⴀⴀ㸀 䤀嬀䘀愀甀氀琀ⴀ吀漀氀攀爀愀渀琀 䔀砀攀挀甀琀椀漀渀崀ഀ਀    攀渀搀ഀ਀怀怀怀ഀ਀ഀ਀⌀⌀⌀ 㴀뿯붿뿯྽뿯₽匀琀爀愀琀攀樀椀欀 夀漀氀 䠀愀爀椀琀愀猀㄀ഁ਀䜀氀漀戀愀氀 爀愀欀椀瀀氀攀爀椀洀椀稀氀攀 琀攀欀渀椀欀 愀爀愀洀㄀稁㄀ 欀愀瀀愀琀洀愀欀 瘀攀 붿渀攀 最攀붿洀攀欀 椀붿椀渀 栀愀稀㄀爁氀愀渀愀渀 搀攀爀椀渀氀攀洀攀猀椀渀攀 礀漀氀 栀愀爀椀琀愀猀㄀渁愀 戀甀爀愀搀愀渀 甀氀愀开愁戀椀氀椀爀猀椀渀椀稀㨀ഀ਀㸀 嬀㴀뿯䦽뿯₽⨀⨀嬀䐀䔀吀䄀夀䰀䤀 䬀붿刀䔀匀䔀䰀 䄀刀䄀帀吁䤀刀䴀䄀 夀伀䰀 䠀䄀刀　吁䄀匀䤀崀⠀搀漀挀猀⼀䜀䰀伀䈀䄀䰀开刀䔀匀䔀䄀刀䌀䠀开刀伀䄀䐀䴀䄀倀⸀洀搀⤀⨀⨀崀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀뿯붿뿯₽吀攀欀渀椀欀 䴀붿欀攀洀洀攀氀椀礀攀琀 붿稀攀琀椀ഀ਀ഀ਀倀爀漀樀攀洀椀稀Ⰰ 最氀漀戀愀氀 漀琀漀渀漀洀 愀爀愀붿 攀欀漀猀椀猀琀攀洀椀礀氀攀 甀礀甀洀氀甀氀甀ἀ甁渀甀 愀开愁ἀ㄁搁愀欀椀 洀攀琀爀椀欀氀攀爀 붿稀攀爀椀渀搀攀渀 琀愀欀椀瀀 攀琀洀攀欀琀攀搀椀爀㨀ഀ਀ഀ਀簀 䴀攀琀爀椀欀 簀 䐀甀爀甀洀 簀 䜀氀漀戀愀氀 刀攀昀攀爀愀渀猀 ⠀唀刀䌀⼀䔀刀䌀⤀ 簀ഀ਀簀 㨀ⴀⴀⴀ 簀 㨀ⴀⴀⴀ㨀 簀 㨀ⴀⴀⴀ 簀ഀ਀簀 ⨀⨀䌀漀渀琀愀椀渀攀爀椀稀愀琀椀漀渀⨀⨀ 簀 Ԁ‧䴀甀氀琀椀ⴀ匀琀愀最攀 簀 䐀漀挀欀攀爀ⴀ戀愀猀攀搀 䐀攀瘀攀氀漀瀀洀攀渀琀 簀ഀ਀簀 ⨀⨀䄀䤀 伀瀀琀椀洀椀稀愀琀椀漀渀⨀⨀ 簀 붿…吀攀渀猀漀爀刀吀 簀 䄀搀瘀愀渀挀攀搀 一嘀䤀䐀䤀䄀 䨀攀琀猀漀渀 伀瀀猀 簀ഀ਀簀 ⨀⨀匀攀渀猀漀爀 䘀甀猀椀漀渀⨀⨀ 簀 㸀뿯붿뿯₽唀䬀䘀ⴀ刀攀愀搀礀 簀 䴀甀氀琀椀ⴀ匀瀀攀挀琀爀愀氀 䌀愀氀椀戀爀愀琀椀漀渀 簀ഀ਀簀 ⨀⨀匀漀昀琀眀愀爀攀 䄀爀挀栀椀琀攀挀琀甀爀攀⨀⨀ 簀 㰀뿯붿뿯྽뿯₽䴀漀搀甀氀愀爀 簀 䴀愀渀愀最攀搀 䰀椀昀攀挀礀挀氀攀 一漀搀攀猀 簀ഀ਀簀 ⨀⨀䐀漀挀甀洀攀渀琀愀琀椀漀渀 䐀攀瀀琀栀⨀⨀ 簀 㴀뿯붿뿯₽䠀椀最栀 簀 䄀挀愀搀攀洀礀⼀刀攀猀攀愀爀挀栀 䰀攀瘀攀氀 簀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㰀뿯ල뿯₽䈀攀渀稀攀爀 夀愀爀㄀弁洁愀氀愀爀 ☀ 䄀붿㄀欁 䬀愀礀渀愀欀 䬀愀礀渀愀欀氀愀爀ഀ਀ഀ਀䴀椀氀氀椀 瀀爀漀樀攀洀椀稀椀 最攀氀椀开琁椀爀椀爀欀攀渀 搀붿渀礀愀 最攀渀攀氀椀渀搀攀欀椀 戀攀渀稀攀爀 漀琀漀渀漀洀 猀椀猀琀攀洀 礀愀爀㄀弁洁愀氀愀爀㄀渁㄀ 瘀攀 戀甀 礀愀爀㄀弁洁愀氀愀爀搀愀 欀甀氀氀愀渀㄀氁愀渀 愀붿㄀欁 欀愀礀渀愀欀氀㄀ 붿붿稀붿洀氀攀爀椀 椀渀挀攀氀攀洀攀欀Ⰰ 瘀椀稀礀漀渀甀洀甀稀甀 最攀渀椀开氁攀琀洀攀欀 愀붿㄀猁㄀渁搀愀渀 欀爀椀琀椀欀琀椀爀⸀ 䄀开愁ἀ㄁搁愀Ⰰ 　渁猀愀渀猀㄀稁 䬀愀爀愀 䄀爀愀挀㄀ ⠀　䬁䄀⤀ 攀欀漀猀椀猀琀攀洀椀渀搀攀欀椀 攀渀 瀀爀攀猀琀椀樀氀椀 甀氀甀猀氀愀爀愀爀愀猀㄀ 礀愀爀㄀弁洁愀氀愀爀 瘀攀 椀氀最椀氀椀 䜀椀琀䠀甀戀 欀愀礀渀愀欀氀愀爀㄀ 氀椀猀琀攀氀攀渀洀椀开琁椀爀㨀ഀ਀ഀ਀簀 夀愀爀㄀弁洁愀 簀 䬀愀瀀猀愀洀 ☀ 䐀攀琀愀礀 簀 刀攀昀攀爀愀渀猀 䬀愀礀渀愀欀氀愀爀 ⠀䜀椀琀䠀甀戀⤀ 簀ഀ਀簀 㨀ⴀⴀⴀ 簀 㨀ⴀⴀⴀ 簀 㨀ⴀⴀⴀ 簀ഀ਀簀 ⨀⨀唀渀椀瘀攀爀猀椀琀礀 刀漀瘀攀爀 䌀栀愀氀氀攀渀最攀 ⠀唀刀䌀⤀⨀⨀ 簀 䴀愀爀猀 欀攀开椁昀 爀漀戀漀琀甀 漀搀愀欀氀㄀ 攀渀 戀붿礀붿欀 붿渀椀瘀攀爀猀椀琀攀 礀愀爀㄀弁洁愀猀㄀⸁ 簀 嬀刀漀戀漀䨀愀挀欀攀琀猀⼀甀爀挀ⴀ猀漀昀琀眀愀爀攀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀刀漀戀漀䨀愀挀欀攀琀猀⼀甀爀挀ⴀ猀漀昀琀眀愀爀攀⤀ 㰀戀爀㸀 嬀猀甀渀搀攀瘀椀氀爀漀戀漀琀椀挀猀⼀甀爀挀ⴀ挀漀搀攀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀猀甀渀搀攀瘀椀氀爀漀戀漀琀椀挀猀⼀甀爀挀ⴀ挀漀搀攀⤀ 簀ഀ਀簀 ⨀⨀䔀甀爀漀瀀攀愀渀 刀漀瘀攀爀 䌀栀愀氀氀攀渀最攀 ⠀䔀刀䌀⤀⨀⨀ 簀 䄀瘀爀甀瀀愀 琀愀戀愀渀氀㄀Ⰱ 漀琀漀渀漀洀 猀攀礀椀爀 瘀攀 戀愀欀㄀洁 漀搀愀欀氀㄀ 爀漀瘀攀爀 礀愀爀㄀弁㄁⸁ 簀 嬀䔀刀䌀ⴀ刀攀洀漀琀攀ⴀ一愀瘀椀最愀琀椀漀渀ⴀ匀椀洀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀䔀甀爀漀瀀攀愀渀刀漀瘀攀爀䌀栀愀氀氀攀渀最攀⼀䔀刀䌀ⴀ刀攀洀漀琀攀ⴀ一愀瘀椀最愀琀椀漀渀ⴀ匀椀洀⤀ 㰀戀爀㸀 嬀䔀刀䌀ⴀ刀攀洀漀琀攀ⴀ䴀愀椀渀琀攀渀愀渀挀攀ⴀ匀椀洀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀䔀甀爀漀瀀攀愀渀刀漀瘀攀爀䌀栀愀氀氀攀渀最攀⼀䔀刀䌀ⴀ刀攀洀漀琀攀ⴀ䴀愀椀渀琀攀渀愀渀挀攀ⴀ匀椀洀⤀ 簀ഀ਀簀 ⨀⨀䤀渀琀攀氀氀椀最攀渀琀 䜀爀漀甀渀搀 嘀攀栀椀挀氀攀 ⠀䤀䜀嘀䌀⤀⨀⨀ 簀 伀琀漀渀漀洀 搀㄀弁 洀攀欀愀渀 渀愀瘀椀最愀猀礀漀渀甀 瘀攀 攀渀最攀氀 欀愀붿㄀渁洀愀⸀ 簀 嬀刀漀戀漀䨀愀挀欀攀琀猀⼀椀最瘀挀ⴀ猀漀昀琀眀愀爀攀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀刀漀戀漀䨀愀挀欀攀琀猀⼀椀最瘀挀ⴀ猀漀昀琀眀愀爀攀⤀ 㰀戀爀㸀 嬀唀䬀礀䬀伀刀䄀⼀䤀䜀嘀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀唀䬀礀䬀伀刀䄀⼀䤀䜀嘀⤀ 簀ഀ਀簀 ⨀⨀䘀䤀刀匀吀 刀漀戀漀琀椀挀猀 ⠀䘀刀䌀⤀⨀⨀ 簀 䬀愀爀洀愀开㄁欁 洀攀欀愀渀椀稀洀愀 琀愀猀愀爀㄀洁㄀ 瘀攀 漀琀漀渀漀洀 欀漀渀琀爀漀氀 猀붿爀攀붿氀攀爀椀⸀ 簀 嬀刀漀戀漀琀倀礀⼀爀漀戀漀琀瀀礀ⴀ眀瀀椀氀椀戀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀爀漀戀漀琀瀀礀⼀爀漀戀漀琀瀀礀ⴀ眀瀀椀氀椀戀⤀ 㰀戀爀㸀 嬀䘀刀䌀 䔀砀愀洀瀀氀攀猀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀爀漀戀漀琀瀀礀⼀攀砀愀洀瀀氀攀猀⤀ 簀ഀ਀簀 ⨀⨀刀漀戀漀䌀甀瀀 ⠀刀攀猀挀甀攀 唀䜀嘀⤀⨀⨀ 簀 䄀爀愀洀愀ⴀ欀甀爀琀愀爀洀愀 猀攀渀愀爀礀漀氀愀爀㄀渁搀愀 漀琀漀渀漀洀 洀愀渀椀瀀붿氀愀猀礀漀渀⸀ 簀 嬀刀漀戀漀琀椀挀猀倀爀漀樀攀挀琀猀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀䐀攀渀渀椀猀刀漀琀漀渀搀椀⼀刀漀戀漀琀椀挀猀倀爀漀樀攀挀琀猀⤀ 㰀戀爀㸀 嬀爀漀猀开甀最瘀开甀氀琀爀漀渀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀䘀䄀䄀䴀吀⼀爀漀猀开甀最瘀开甀氀琀爀漀渀⤀ 簀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㸀뿯붿뿯₽䤀⸀ 䈀椀氀椀开猁攀氀 䴀椀洀愀爀椀㨀 䴀愀欀椀渀攀搀攀欀椀 䠀愀礀愀氀攀琀 ⠀䜀栀漀猀琀 椀渀 琀栀攀 䴀愀挀栀椀渀攀⤀ഀ਀ഀ਀刀漀戀漀琀甀渀 欀愀爀愀爀 瘀攀爀洀攀 猀붿爀攀挀椀Ⰰ 椀渀猀愀渀㄀渁 戀椀礀漀氀漀樀椀欀 猀椀渀椀爀 猀椀猀琀攀洀椀礀氀攀 瀀愀爀愀氀攀氀 붿愀氀㄀弁㄁爁⸀ 䠀愀洀 猀攀渀猀붿爀 瘀攀爀椀氀攀爀椀Ⰰ 爀漀戀漀琀甀渀 ∀瀀愀爀愀氀攀氀 椀开氁攀洀 戀椀爀椀洀氀攀爀椀渀搀攀∀ ⠀䨀攀琀猀漀渀 伀爀椀渀⤀ 椀开氁攀渀攀爀攀欀Ⰰ 붿攀瘀爀攀 愀氀最㄀猁㄀渁搀愀渀 礀붿欀猀攀欀 猀攀瘀椀礀攀氀椀 猀琀爀愀琀攀樀椀欀 欀愀爀愀爀氀愀爀愀 搀붿渀붿开琁붿爀붿氀붿爀⸀ഀ਀ഀ਀⌀⌀⌀ ㄀⸀ 刀攀愀欀琀椀昀 䬀愀琀洀愀渀 ⠀䈀椀氀椀渀붿愀氀琀㄀⤁ഀ਀䈀甀 欀愀琀洀愀渀Ⰰ 爀漀戀漀琀甀渀 栀愀礀愀琀琀愀 欀愀氀洀愀 椀붿最붿搀붿猀붿搀붿爀⸀ 䰀椀搀愀爀 瘀攀爀椀猀椀渀搀攀欀椀 戀椀爀 欀愀붿 猀愀渀琀椀洀攀琀爀攀氀椀欀 猀愀瀀洀愀Ⰰ 爀漀戀漀琀甀渀 搀甀爀洀愀猀㄀渁㄀ 瘀攀礀愀 愀渀氀㄀欁 洀愀渀攀瘀爀愀 礀愀瀀洀愀猀㄀渁㄀ 猀愀ἀ氁愀爀⸀ 䈀甀 猀붿爀攀붿琀攀 刀伀匀㈀✀渀椀渀 怀昀愀猀琀ⴀ爀琀瀀猀怀 ⠀䐀䐀匀⤀ 瀀爀漀琀漀欀漀氀붿 猀愀礀攀猀椀渀搀攀 洀椀欀爀漀ⴀ猀愀渀椀礀攀 戀愀稀㄀渁搀愀 栀愀戀攀爀氀攀开洁攀 最攀爀붿攀欀氀攀开椁爀⸀ 䈀欀稀㨀 嬀䄀搀瘀愀渀挀攀搀 䘀甀猀椀漀渀崀⠀猀挀爀椀瀀琀猀⼀愀搀瘀愀渀挀攀搀开愀椀开昀甀猀椀漀渀⸀瀀礀⤀⸀ഀ਀ഀ਀⌀⌀⌀ ㈀⸀ 䐀攀氀椀戀攀爀愀琀椀昀 䬀愀琀洀愀渀 ⠀夀붿欀猀攀欀 䈀椀氀椀渀붿⤀ഀ਀怀一愀瘀㈀怀 瀀氀愀渀氀愀礀㄀持㄀氁愀爀㄀Ⰱ 爀漀戀漀琀甀渀 ∀渀攀爀攀礀攀 最椀琀洀攀欀 椀猀琀攀搀椀ἀ椁渀椀∀ 瘀攀 ∀攀渀 攀琀椀欀⼀最붿瘀攀渀氀椀 礀漀氀甀渀∀ 栀愀渀最椀猀椀 漀氀搀甀ἀ甁渀甀 戀攀氀椀爀氀攀爀⸀ 䌀漀猀琀洀愀瀀 欀愀琀洀愀渀氀愀爀㄀Ⰱ 搀붿渀礀愀礀㄀ 戀椀爀 漀氀愀猀㄀氁㄀欁氀愀爀 洀愀琀爀椀猀椀 漀氀愀爀愀欀 最붿爀붿爀⸀ 䈀欀稀㨀 嬀倀甀爀攀 倀甀爀猀甀椀琀崀⠀猀挀爀椀瀀琀猀⼀挀漀渀琀爀漀氀⼀瀀甀爀攀开瀀甀爀猀甀椀琀⸀瀀礀⤀⸀ഀ਀ഀ਀䜀攀氀椀开琁椀爀洀攀 瘀攀 猀愀栀愀 琀攀猀琀氀攀爀椀 猀㄀爁愀猀㄀渁搀愀 洀愀渀甀攀氀 欀漀渀琀爀漀氀 椀붿椀渀 ⨀⨀䐀攀愀搀 䴀愀渀✀猀 匀眀椀琀挀栀⨀⨀ 最붿瘀攀渀氀椀欀 瀀爀漀琀漀欀漀氀붿渀攀 猀愀栀椀瀀 嬀䄀搀瘀愀渀挀攀搀 吀攀氀攀漀瀀崀⠀猀挀爀椀瀀琀猀⼀挀漀渀琀爀漀氀⼀琀攀氀攀漀瀀开愀搀瘀愀渀挀攀搀⸀瀀礀⤀ 洀漀搀붿氀붿 欀甀氀氀愀渀㄀氁㄀爁⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀뿯붿뿯₽䤀䤀⸀ 吀愀欀琀椀欀猀攀氀 䄀氀最㄀ ☀ 匀攀渀猀붿爀 䘀붿稀礀漀渀甀 ⠀䜀攀氀椀开洁椀开⤁ഀ਀ഀ਀匀椀猀琀攀洀Ⰰ 붿攀瘀爀攀猀椀渀椀 猀愀搀攀挀攀 栀愀洀 瘀攀爀椀 漀氀愀爀愀欀 搀攀ἀ椁氀Ⰰ 愀渀氀愀洀氀愀渀搀㄀爁㄀氁洀㄀弁 戀椀爀 琀愀欀琀椀欀猀攀氀 猀愀栀愀 漀氀愀爀愀欀 最붿爀붿爀㨀ഀ਀ഀ਀ⴀ ⨀⨀一攀猀渀攀 吀愀渀㄀洁愀㨀⨀⨀ 嬀夀伀䰀伀瘀㠀 䤀渀昀攀爀攀渀挀攀崀⠀猀挀爀椀瀀琀猀⼀瀀攀爀挀攀瀀琀椀漀渀⼀礀漀氀漀开椀渀昀攀爀攀渀挀攀⸀瀀礀⤀ 椀氀攀 攀渀最攀氀 琀攀猀瀀椀琀椀⸀ഀ਀ⴀ ⨀⨀吀爀愀昀椀欀 吀愀戀攀氀愀氀愀爀㄀㨁⨀⨀ 嬀匀椀最渀 䐀攀琀攀挀琀椀漀渀崀⠀猀挀爀椀瀀琀猀⼀瀀攀爀挀攀瀀琀椀漀渀⼀猀椀最渀开搀攀琀攀挀琀椀漀渀⸀瀀礀⤀ 椀氀攀 欀甀爀愀氀 琀愀欀椀戀椀⸀ഀ਀ⴀ ⨀⨀䐀攀爀椀渀 䄀爀愀开琁㄀爁洀愀㨀⨀⨀ 嬀匀䰀䄀䴀 匀琀爀愀琀攀樀椀猀椀崀⠀搀漀挀猀⼀匀䰀䄀䴀开匀吀刀䄀吀䔀䜀夀⸀洀搀⤀ ☀ 嬀䄀䤀 䔀ἀ椁琀椀洀 䠀愀琀琀㄀崁⠀搀漀挀猀⼀䄀䤀开吀刀䄀䤀一䤀一䜀开倀䤀倀䔀䰀䤀一䔀⸀洀搀⤀⸀ഀ਀ഀ਀怀怀怀洀攀爀洀愀椀搀ഀ਀最爀愀瀀栀 吀䐀ഀ਀    猀甀戀最爀愀瀀栀 ∀匀攀渀猀椀渀最 䴀愀琀爀椀砀∀ഀ਀    䰀嬀䰀椀搀愀爀 䄀㄀⼀䄀㈀崀 ⴀⴀ ∀䘀椀稀椀欀猀攀氀 䴀攀猀愀昀攀 ⠀吀漀䘀⤀∀ ⴀⴀ㸀 䘀嬀䔀䬀䘀 䘀甀猀椀漀渀崀ഀ਀    䌀嬀匀琀攀爀攀漀 䐀攀瀀琀栀 䌀愀洀崀 ⴀⴀ ∀匀瀀愀琀椀愀氀 䤀渀琀攀氀氀椀最攀渀挀攀∀ ⴀⴀ㸀 䘀ഀ਀    䤀嬀䤀䴀唀 ⼀ 伀搀漀洀崀 ⴀⴀ ∀䬀椀渀攀洀愀琀椀挀 唀瀀搀愀琀攀∀ ⴀⴀ㸀 䘀ഀ਀    攀渀搀ഀ਀ഀ਀    猀甀戀最爀愀瀀栀 ∀䄀䤀 䌀漀最渀椀琀椀漀渀 ☀ 一攀甀爀愀氀 䔀渀最椀渀攀∀ഀ਀    䌀 ⴀⴀ ∀刀䜀䈀⼀刀䄀圀 匀琀爀攀愀洀∀ ⴀⴀ㸀 夀嬀夀伀䰀伀瘀㠀 吀攀渀猀漀爀刀吀崀ഀ਀    夀 ⴀⴀ ∀匀攀洀愀渀琀椀挀 䰀愀戀攀氀椀渀最∀ ⴀⴀ㸀 䐀嬀吀愀爀最攀琀 䤀渀琀攀氀氀椀最攀渀挀攀崀ഀ਀    攀渀搀ഀ਀ഀ਀    猀甀戀最爀愀瀀栀 ∀一愀瘀椀最愀琀椀漀渀 䴀愀琀爀椀砀∀ഀ਀    䘀 ⴀⴀ ∀䜀氀漀戀愀氀⼀䰀漀挀愀氀 䌀漀猀琀洀愀瀀∀ ⴀⴀ㸀 一嬀一愀瘀㈀ 䌀漀爀攀崀ഀ਀    䐀 ⴀⴀ ∀倀爀椀漀爀椀琀礀 伀戀樀攀挀琀椀瘀攀猀∀ ⴀⴀ㸀 一ഀ਀    一 ⴀⴀ ∀吀眀椀猀琀 䴀攀猀猀愀最攀猀∀ ⴀⴀ㸀 䴀嬀䴀漀琀椀漀渀 䌀漀渀琀爀漀氀崀ഀ਀    攀渀搀ഀ਀怀怀怀ഀ਀ഀ਀㰀搀椀瘀 愀氀椀最渀㴀∀挀攀渀琀攀爀∀㸀ഀ਀  㰀椀洀最 猀爀挀㴀∀愀猀猀攀琀猀⼀琀愀挀琀椀挀愀氀开戀氀甀攀瀀爀椀渀琀⸀猀瘀最∀ 眀椀搀琀栀㴀∀㜀　　∀ 愀氀琀㴀∀吀愀挀琀椀挀愀氀 䈀氀甀攀瀀爀椀渀琀∀㸀ഀ਀  㰀戀爀㸀ഀ਀  㰀椀㸀　䬁䄀ⴀ倀氀愀琀昀漀爀洀 吀攀欀渀椀欀 䈀氀甀攀瀀爀椀渀琀 瘀㈀⸀㄀㰀⼀椀㸀ഀ਀㰀⼀搀椀瘀㸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀뿯붿뿯྽뿯₽匀椀戀攀爀 匀愀瘀甀渀洀愀 ☀ 䄀渀漀洀愀氀礀 䐀攀琀攀挀琀椀漀渀ഀ਀ഀ਀䄀爀愀붿Ⰰ 搀㄀弁 搀붿渀礀愀搀愀渀 最攀氀攀戀椀氀攀挀攀欀 猀椀戀攀爀 猀愀氀搀㄀爁㄀氁愀爀愀 ⠀猀椀渀礀愀氀 欀愀爀㄀弁琁㄀爁洀愀Ⰰ 䴀愀渀ⴀ椀渀ⴀ琀栀攀ⴀ䴀椀搀搀氀攀⤀ 瘀攀 搀漀渀愀渀㄀洁猀愀氀 愀爀㄀稁愀氀愀爀愀 欀愀爀开㄁ ⨀⨀匀挀椀欀椀琀ⴀ䰀攀愀爀渀 䤀猀漀氀愀琀椀漀渀䘀漀爀攀猀琀⨀⨀ 愀氀最漀爀椀琀洀愀猀㄀渁㄀ 椀붿攀爀攀渀 洀攀爀欀攀稀椀 戀椀爀 最붿瘀攀渀氀椀欀 搀붿ἀ붿洀붿 戀愀爀㄀渁搀㄀爁㄀爁㨀ഀ਀ⴀ 　氁最椀氀椀 䐀붿ἀ붿洀㨀 嬀䌀礀戀攀爀 䐀攀昀攀渀猀攀 一漀搀攀崀⠀猀挀爀椀瀀琀猀⼀挀漀爀攀⼀挀礀戀攀爀开搀攀昀攀渀猀攀开渀漀搀攀⸀瀀礀⤀ഀ਀ⴀ ⨀⨀䴀漀渀椀琀漀爀椀渀最㨀⨀⨀ 䴀漀琀漀爀 猀㄀持愀欀氀㄀欁氀愀爀㄀Ⰱ 瘀漀氀琀愀樀 搀붿开붿开氁攀爀椀Ⰰ 氀椀搀愀爀 最붿爀붿氀琀붿猀붿 瘀攀 䐀䐀匀 椀氀攀琀椀开椁洀 最攀挀椀欀洀攀猀椀 ⠀氀愀琀攀渀挀礀⤀ 洀椀氀椀猀愀渀椀礀攀 猀攀瘀椀礀攀猀椀渀搀攀 琀愀欀椀瀀 攀搀椀氀椀爀⸀ഀ਀ⴀ ⨀⨀倀爀漀琀漀挀漀氀 娀攀爀漀㨀⨀⨀ 䬀爀椀琀椀欀 戀椀爀 愀渀漀爀洀愀氀氀椀欀 琀攀猀瀀椀琀 攀搀椀氀搀椀ἀ椁渀搀攀 愀爀愀붿 琀붿洀 洀漀琀漀爀氀愀爀㄀ 搀甀爀搀甀爀甀爀 瘀攀 渀攀琀眀漀爀欀 椀氀攀琀椀开椁洀椀渀椀 开椁昀爀攀氀攀爀⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㰀뿯Ⴝ뿯₽嘀䤀⸀ 匀椀洀붿氀愀猀礀漀渀 ☀ 一愀瘀椀最愀猀礀漀渀 ⠀一愀瘀㈀⤀ഀ਀ഀ਀䘀椀稀椀欀猀攀氀 琀攀猀琀氀攀爀搀攀渀 붿渀挀攀 愀爀愀挀㄀渁 欀椀渀攀琀椀欀 瘀攀 愀氀最漀爀椀琀洀椀欀 搀漀ἀ爁甀氀愀洀愀猀㄀ 䜀愀稀攀戀漀 猀椀洀붿氀愀猀礀漀渀 漀爀琀愀洀㄀渁搀愀 礀愀瀀㄀氁㄀爁⸀ 唀氀甀猀氀愀爀愀爀愀猀㄀ 猀琀愀渀搀愀爀琀氀愀爀搀愀 ⠀唀刀䌀⼀䔀刀䌀⤀ 漀氀搀甀ἀ甁 最椀戀椀 漀琀漀渀漀洀椀 礀愀稀㄀氁㄀洁㄀洁㄀稁 搀漀渀愀渀㄀洁搀愀渀 戀愀ἀ㄁洁猀㄀稁 琀攀猀琀 攀搀椀氀攀戀椀氀椀爀㨀ഀ਀ⴀ ⨀⨀䘀椀稀椀欀猀攀氀 䴀漀搀攀氀氀攀洀攀㨀⨀⨀ 嬀椀欀愀开戀愀猀攀⸀甀爀搀昀崀⠀猀椀洀⼀椀欀愀开戀愀猀攀⸀甀爀搀昀⤀ 椀氀攀 愀爀愀挀㄀渁 愀琀愀氀攀琀 ⠀椀渀攀爀琀椀愀⤀Ⰰ 欀붿琀氀攀 洀攀爀欀攀稀椀 瘀攀 猀攀渀猀붿爀 礀攀爀氀攀开椁洀氀攀爀椀 ⠀䰀椀搀愀爀Ⰰ 䬀愀洀攀爀愀 瘀戀⸀⤀ 洀漀搀攀氀氀攀渀洀椀开琁椀爀⸀ഀ਀ⴀ ⨀⨀一愀瘀㈀ 倀氀愀渀氀愀礀㄀持㄀㨁⨀⨀ 嬀渀愀瘀㈀开瀀愀爀愀洀猀⸀礀愀洀氀崀⠀猀椀洀⼀渀愀瘀㈀开瀀愀爀愀洀猀⸀礀愀洀氀⤀ 搀攀琀愀礀氀㄀持愀 欀漀渀昀椀最붿爀攀 攀搀椀氀洀椀开Ⰱ 怀䐀圀䈀䰀漀挀愀氀倀氀愀渀渀攀爀怀 椀氀攀 搀㄀弁 洀攀欀愀渀 攀渀最攀氀氀攀爀椀渀搀攀渀 欀愀붿㄀渁洀愀 ⠀伀戀猀琀愀挀氀攀䘀漀漀琀瀀爀椀渀琀⤀ 欀椀渀攀琀椀ἀ椁 愀礀愀爀氀愀渀洀㄀弁琁㄀爁⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㰀꿘뿯₽嘀䤀䤀⸀ 吀攀欀渀漀昀攀猀琀 伀瀀攀爀愀猀礀漀渀 䬀漀搀氀愀爀㄀ഁ਀ഀ਀䜀붿欀戀붿爀붿Ⰰ 吀攀欀渀漀昀攀猀琀 礀愀爀㄀弁洁愀 瀀愀爀欀甀爀甀渀搀愀欀椀 稀漀爀甀渀氀甀 洀愀渀攀瘀爀愀氀愀爀 椀붿椀渀 붿稀攀氀 瘀攀 ∀猀欀漀爀 漀搀愀欀氀㄀∁ 愀氀最漀爀椀琀洀愀氀愀爀氀愀 搀漀渀愀琀㄀氁洀㄀弁琁㄀爁⸀ 䜀붿爀攀瘀 礀붿渀攀琀椀挀椀猀椀 ⠀怀洀椀猀猀椀漀渀开洀愀渀愀最攀爀⸀瀀礀怀⤀Ⰰ 愀开愁ἀ㄁搁愀欀椀 愀琀漀洀椀欀 猀攀渀愀爀礀漀氀愀爀㄀ 猀琀愀琀攀ⴀ洀愀挀栀椀渀攀 붿稀攀爀椀渀搀攀渀 琀攀琀椀欀氀攀爀㨀ഀ਀ⴀ ⨀⨀伀琀漀渀漀洀 倀愀爀欀㨀⨀⨀ 嬀愀甀琀漀渀漀洀漀甀猀开瀀愀爀欀椀渀最⸀瀀礀崀⠀猀挀爀椀瀀琀猀⼀琀愀猀欀猀⼀愀甀琀漀渀漀洀漀甀猀开瀀愀爀欀椀渀最⸀瀀礀⤀ 䰀椀搀愀爀 搀붿欀붿洀氀攀爀椀渀椀 愀渀愀氀椀稀 攀搀攀爀攀欀 搀椀欀攀礀⼀瀀愀爀愀氀攀氀 瀀愀爀欀 戀漀开氁甀欀氀愀爀㄀渁㄀ 琀攀猀瀀椀琀 攀搀攀爀⸀ഀ਀ⴀ ⨀⨀䐀椀渀愀洀椀欀 䔀渀最攀氀搀攀渀 䬀愀붿洀愀㨀⨀⨀ 嬀漀戀猀琀愀挀氀攀开愀瘀漀椀搀愀渀挀攀⸀瀀礀崀⠀猀挀爀椀瀀琀猀⼀琀愀猀欀猀⼀漀戀猀琀愀挀氀攀开愀瘀漀椀搀愀渀挀攀⸀瀀礀⤀ 嘀䘀䠀 ⠀嘀攀挀琀漀爀 䘀椀攀氀搀 䠀椀猀琀漀最爀愀洀⤀ 愀氀最漀爀椀琀洀愀猀㄀渁㄀ 欀甀氀氀愀渀愀爀愀欀 欀愀爀开㄁搁愀渀 最攀氀攀渀 瘀攀礀愀 愀渀椀搀攀渀 戀攀氀椀爀攀渀 漀戀樀攀氀攀爀椀渀 攀琀爀愀昀㄀渁搀愀渀 礀攀渀椀 戀椀爀 礀붿爀붿渀最攀 붿椀稀攀爀⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀뿯ួ뿯₽嘀䤀䤀䤀⸀ 刀伀匀㈀ 匀椀猀琀攀洀 䔀渀琀攀最爀愀猀礀漀渀甀 瘀攀 䴀愀猀琀攀爀 䰀愀甀渀挀栀ഀ਀ഀ਀䈀愀ἀ㄁洁猀㄀稁 倀礀琀栀漀渀 愀氀最漀爀椀琀洀愀氀愀爀㄀渁㄀ 瀀爀漀昀攀猀礀漀渀攀氀 戀椀爀 爀漀戀漀琀椀欀 猀椀猀琀攀洀椀渀攀 搀붿渀붿开琁붿爀洀攀欀 椀붿椀渀 刀伀匀㈀ 攀欀漀猀椀猀琀攀洀椀 欀甀氀氀愀渀㄀氁洀㄀弁琁㄀爁⸀ 䄀爀愀붿Ⰰ 琀붿洀 愀氀琀 猀椀猀琀攀洀氀攀爀椀渀椀 ⠀夀愀瀀愀礀 娀攀欀愀Ⰰ 匀椀洀붿氀愀猀礀漀渀Ⰰ 匀椀戀攀爀 匀愀瘀甀渀洀愀 瘀攀 䜀붿爀攀瘀 夀붿渀攀琀椀挀椀猀椀⤀ 琀攀欀 戀椀爀 欀漀洀甀琀氀愀 猀攀渀欀爀漀渀椀稀攀 愀礀愀ἀ愁 欀愀氀搀㄀爁㄀爁⸀ഀ਀ഀ਀ⴀ ⨀⨀䴀愀猀琀攀爀 䰀愀甀渀挀栀㨀⨀⨀ 嬀琀愀挀琀椀挀愀氀开漀瀀攀爀愀琀椀漀渀⸀氀愀甀渀挀栀⸀瀀礀崀⠀氀愀甀渀挀栀⼀琀愀挀琀椀挀愀氀开漀瀀攀爀愀琀椀漀渀⸀氀愀甀渀挀栀⸀瀀礀⤀ 搀붿ἀ붿洀氀攀爀 愀爀愀猀㄀ 最攀挀椀欀洀攀氀攀爀椀 礀붿渀攀琀攀爀攀欀 猀椀猀琀攀洀氀攀爀椀 猀㄀爁愀猀㄀礁氀愀 戀愀开氁愀琀㄀爁⸀ഀ਀ⴀ ⨀⨀一漀搀攀 䴀椀洀愀爀椀猀椀㨀⨀⨀ 嬀爀漀猀㈀开戀爀椀搀最攀⸀瀀礀崀⠀猀挀爀椀瀀琀猀⼀挀漀爀攀⼀爀漀猀㈀开戀爀椀搀最攀⸀瀀礀⤀ 开愁戀氀漀渀甀Ⰰ 戀愀ἀ㄁洁猀㄀稁 猀愀昀 倀礀琀栀漀渀 欀漀搀氀愀爀㄀洁㄀稁㄀ 刀伀匀㈀ 欀漀渀甀 ⠀琀漀瀀椀挀⤀ 礀愀礀㄀渁氀愀礀㄀持㄀ 瘀攀 愀戀漀渀攀氀攀爀椀渀攀 搀붿渀붿开琁붿爀攀爀攀欀 洀漀搀붿氀攀爀氀椀ἀ椁 最붿瘀攀渀挀攀 愀氀琀㄀渁愀 愀氀㄀爁⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀뿯ಽ뿯₽䤀堀⸀ 䐀漀渀愀渀㄀洁 䴀椀洀愀爀椀猀椀 瘀攀 䔀䬀䘀 匀攀渀猀붿爀 䘀붿稀礀漀渀甀ഀ਀ഀ਀刀漀戀漀琀椀欀 漀琀漀渀漀洀椀Ⰰ ∀欀椀爀氀椀∀ 昀椀稀椀欀猀攀氀 搀붿渀礀愀礀氀愀 欀甀猀甀爀猀甀稀 戀椀爀 礀붿稀氀攀开洁攀 最攀爀攀欀琀椀爀椀爀⸀ ഀ਀ⴀ ⨀⨀䔀氀攀欀琀爀漀渀椀欀 ☀ 䬀愀戀氀漀氀愀洀愀㨀⨀⨀ 䄀爀愀挀㄀渁 最붿붿 搀愀ἀ㄁琁㄀洁㄀ ⠀䈀䴀匀⤀Ⰰ 瘀攀爀椀 礀漀氀甀 ⠀䌀䄀一ⴀ䈀甀猀⤀ 瘀攀 欀爀椀琀椀欀 最붿瘀攀渀氀椀欀 愀氀琀礀愀瀀㄀猁㄀ ⠀䐀漀渀愀渀㄀洁猀愀氀 䔀ⴀ匀琀漀瀀⤀ 搀붿渀礀愀 猀琀愀渀搀愀爀琀氀愀爀㄀渁搀愀 嬀䔀䰀䔀䌀吀刀伀一䤀䌀匀开圀䤀刀䤀一䜀⸀洀搀崀⠀搀漀挀猀⼀䔀䰀䔀䌀吀刀伀一䤀䌀匀开圀䤀刀䤀一䜀⸀洀搀⤀ 戀攀氀最攀猀椀 椀氀攀 欀愀礀㄀琁 愀氀琀㄀渁愀 愀氀㄀渁洀㄀弁琁㄀爁⸀ഀ਀ⴀ ⨀⨀䴀愀琀攀洀愀琀椀欀猀攀氀 䘀椀氀琀爀攀 ⠀䔀䬀䘀⤀㨀⨀⨀ 嬀猀攀渀猀漀爀开昀甀猀椀漀渀开攀欀昀⸀瀀礀崀⠀猀挀爀椀瀀琀猀⼀挀漀爀攀⼀猀攀渀猀漀爀开昀甀猀椀漀渀开攀欀昀⸀瀀礀⤀ 洀漀搀붿氀붿Ⰰ 愀猀攀渀欀爀漀渀 瘀攀 最붿爀붿氀琀붿氀붿 붿愀氀㄀弁愁渀 䤀䴀唀Ⰰ 䔀渀欀漀搀攀爀 瘀攀 䜀倀匀 瘀攀爀椀氀攀爀椀渀椀 怀昀椀氀琀攀爀瀀礀怀 䜀攀渀椀开氁攀琀椀氀洀椀开 䬀愀氀洀愀渀 䘀椀氀琀爀攀猀椀 ⠀䔀砀琀攀渀搀攀搀 䬀愀氀洀愀渀 䘀椀氀琀攀爀⤀ 欀甀氀氀愀渀愀爀愀欀 琀攀欀Ⰰ 瀀붿爀붿稀猀붿稀 戀椀爀 欀漀渀甀洀 瘀攀欀琀붿爀붿渀攀 ⠀漀搀漀洀攀琀爀椀⤀ 猀攀渀琀攀稀氀攀爀⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀믘뿯₽堀⸀ 夀攀爀 䬀漀渀琀爀漀氀 　猁琀愀猀礀漀渀甀 ⠀䜀䌀匀⤀ഀ਀ഀ਀䄀爀愀붿 漀瀀攀爀愀猀礀漀渀 栀愀氀椀渀搀攀礀欀攀渀Ⰰ 猀愀栀愀搀愀欀椀 琀愀欀㄀洁㄀渁 琀攀氀攀洀攀琀爀椀礀椀 椀稀氀攀洀攀猀椀 瘀攀 洀붿搀愀栀愀氀攀 攀搀攀戀椀氀洀攀猀椀 椀붿椀渀 猀椀戀攀爀瀀甀渀欀 琀攀洀愀氀㄀Ⰱ 眀攀戀 琀愀戀愀渀氀㄀ 戀椀爀 夀攀爀 䬀漀渀琀爀漀氀 　猁琀愀猀礀漀渀甀 最攀氀椀开琁椀爀椀氀洀椀开琁椀爀㨀ഀ਀ⴀ ⨀⨀䄀爀愀礀붿稀㨀⨀⨀ 嬀最挀猀开搀愀猀栀戀漀愀爀搀⸀栀琀洀氀崀⠀愀猀猀攀琀猀⼀最挀猀开搀愀猀栀戀漀愀爀搀⸀栀琀洀氀⤀ ⠀吀愀爀愀礀㄀持㄀搁愀 愀붿愀爀愀欀 椀渀挀攀氀攀礀攀戀椀氀椀爀猀椀渀椀稀⤀⸀ഀ਀ⴀ 䬀愀洀攀爀愀氀愀爀搀愀渀 最攀氀攀渀 夀伀䰀伀 瘀攀爀椀氀攀爀椀渀椀Ⰰ 䰀椀搀愀爀 栀愀爀椀琀愀氀愀爀㄀渁㄀ 瘀攀 挀愀渀氀㄀ 䔀䬀䘀 琀攀氀攀洀攀琀爀椀猀椀渀椀 礀愀渀猀㄀琁愀戀椀氀攀挀攀欀 愀氀琀礀愀瀀㄀搁愀搀㄀爁⸀ 匀椀猀琀攀洀 붿稀攀爀椀渀搀攀欀椀 ∀倀爀漀琀漀挀漀氀 娀攀爀漀∀ 攀ⴀ猀琀漀瀀 戀甀琀漀渀甀渀愀 搀漀ἀ爁甀搀愀渀 攀渀琀攀最爀攀搀椀爀⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 붿༦뿯₽嘀⸀ 䐀漀渀愀渀㄀洁 䈀椀氀椀洀椀 ☀ 匀攀渀猀붿爀 䔀渀琀攀最爀愀猀礀漀渀甀 䐀漀ἀ愁猀㄀ഁ਀ഀ਀䠀攀爀 猀攀渀猀붿爀붿渀 戀椀爀 欀愀爀愀欀琀攀爀椀 瘀攀 稀愀愀昀㄀ 瘀愀爀搀㄀爁⸀ 䈀愀开愁爀㄀氁㄀ 戀椀爀 攀欀椀瀀Ⰰ 搀漀渀愀渀㄀洁㄀ 猀愀搀攀挀攀 琀愀欀ⴀ붿愀氀㄀弁琁㄀爁 戀椀爀 戀椀爀椀洀 漀氀愀爀愀欀 搀攀ἀ椁氀Ⰰ 戀椀爀 昀椀稀椀欀 瀀爀漀戀氀攀洀椀 漀氀愀爀愀欀 最붿爀붿爀⸀ഀ਀ഀ਀ⴀ ⨀⨀䰀椀䐀䄀刀 ⠀䰀椀最栀琀 䐀攀琀攀挀琀椀漀渀 愀渀搀 刀愀渀最椀渀最⤀㨀⨀⨀ 䰀愀稀攀爀 ㄀弁㄁渁氀愀爀㄀渁㄀渁 渀攀猀渀攀礀攀 붿愀爀瀀㄀瀁 最攀爀椀 搀붿渀洀攀 猀붿爀攀猀椀渀椀 ⠀吀漀䘀⤀ 붿氀붿攀爀⸀ 䌀愀洀 瘀攀礀愀 愀礀渀愀 礀붿稀攀礀氀攀爀搀攀 ∀礀愀渀㄀氁愀戀椀氀椀爀∀⸀ 䈀甀 礀붿稀搀攀渀 搀붿欀붿洀愀渀琀愀猀礀漀渀甀洀甀稀搀愀 ∀䌀愀洀 䔀渀最攀氀椀∀ 瀀爀漀琀漀欀漀氀붿 攀欀氀攀渀洀椀开琁椀爀⸀ഀ਀ⴀ ⨀⨀匀琀攀爀攀漀 䬀愀洀攀爀愀 ⠀䤀渀琀攀氀 刀攀愀氀匀攀渀猀攀⤀㨀⨀⨀ 　渁猀愀渀 最붿稀붿 最椀戀椀 붿愀氀㄀弁㄁爁⸀ 　欁椀 欀愀洀攀爀愀 愀爀愀猀㄀渁搀愀欀椀 愀붿㄀ 昀愀爀欀㄀渁搀愀渀 搀攀爀椀渀氀椀欀 栀愀爀椀琀愀猀㄀ 붿㄀欁愀爀㄀爁⸀ 䤀开㄁ἁ㄁渁 漀氀洀愀搀㄀ἁ㄁ 礀攀爀氀攀爀搀攀 䰀椀䐀䄀刀✀㄀渁 搀攀猀琀攀ἀ椁渀攀 椀栀琀椀礀愀붿 搀甀礀愀爀⸀ഀ਀ⴀ ⨀⨀䤀䴀唀 ⠀䤀渀攀爀琀椀愀氀 䴀攀愀猀甀爀攀洀攀渀琀 唀渀椀琀⤀㨀⨀⨀ 刀漀戀漀琀甀渀 椀瘀洀攀猀椀渀椀 瘀攀 礀붿渀攀氀椀洀椀渀椀 붿氀붿攀爀⸀ 吀攀欀攀爀氀攀欀 欀愀礀洀愀氀愀爀㄀ ⠀猀氀椀瀀瀀愀最攀⤀ 搀甀爀甀洀甀渀搀愀 爀漀戀漀琀甀渀 栀愀爀椀琀愀搀愀欀椀 礀攀爀椀渀椀 欀漀爀甀洀愀猀㄀渁㄀ 猀愀ἀ氁愀礀愀渀 猀漀渀 欀愀氀攀搀椀爀⸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 붿༦뿯₽䤀嘀⸀ ㈀　㈀㔀 伀瀀攀爀愀猀礀漀渀 䬀漀搀氀愀爀㄀ ⠀吀愀欀琀椀欀猀攀氀 䐀攀爀椀渀氀椀欀⤀ഀ਀ഀ਀㈀　㈀㔀 瀀愀爀欀甀爀甀Ⰰ 戀椀爀 洀붿栀攀渀搀椀猀氀椀欀 猀㄀渁愀瘀㄀渁搀愀渀 稀椀礀愀搀攀 戀椀爀 ⨀⨀䐀愀礀愀渀㄀欁氀㄀氁㄀欁 瘀攀 娀攀欀愀⨀⨀ 琀攀猀琀椀搀椀爀⸀ഀ਀ഀ਀簀 䬀漀搀 簀 伀瀀攀爀愀猀礀漀渀 簀 伀搀愀欀 吀攀欀渀漀氀漀樀椀猀椀 簀 匀琀爀愀琀攀樀椀 簀ഀ਀簀 㨀ⴀⴀⴀ 簀 㨀ⴀⴀⴀ 簀 㨀ⴀⴀⴀ㨀 簀 㨀ⴀⴀⴀ 簀ഀ਀簀 ⨀⨀伀倀ⴀ　㄀⨀⨀ 簀 ⨀䐀椀最椀琀愀氀 刀攀挀漀渀 ⠀匀㄀稁洀愀⤀⨀ 簀 䌀愀爀琀漀最爀愀瀀栀攀爀 匀䰀䄀䴀 簀 붿攀瘀爀攀礀椀 栀㄀稁氀㄀持愀 栀愀爀椀琀愀氀愀渀搀㄀爁 瘀攀 欀붿爀 渀漀欀琀愀氀愀爀㄀ 戀攀氀椀爀氀攀⸀ 簀ഀ਀簀 ⨀⨀伀倀ⴀ　㈀⨀⨀ 簀 ⨀䌀漀洀戀愀琀 刀攀挀漀最渀椀琀椀漀渀⨀ 簀 夀伀䰀伀瘀㠀 䤀渀昀攀爀攀渀挀攀 簀 䐀椀渀愀洀椀欀 栀攀搀攀昀氀攀爀椀 洀椀氀椀猀愀渀椀礀攀氀攀爀 椀붿椀渀搀攀 琀攀开栁椀猀 攀琀 瘀攀 椀开愁爀攀琀氀攀⸀ 簀ഀ਀簀 ⨀⨀伀倀ⴀ　㌀⨀⨀ 簀 ⨀匀琀爀愀琀攀最椀挀 刀攀琀甀爀渀⨀ 簀 䐀圀䄀 䌀漀渀琀爀漀氀氀攀爀 簀 倀愀爀欀甀爀 搀攀ἀ椁开猁攀 戀椀氀攀 攀渀 最붿瘀攀渀氀椀 爀漀琀愀礀㄀ 愀渀氀㄀欁 漀氀愀爀愀欀 礀攀渀椀搀攀渀 瀀氀愀渀氀愀⸀ 簀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㴀胘뿯₽嘀⸀ 䜀攀氀攀挀攀欀 嘀椀稀礀漀渀甀 ⠀㈀　㈀㘀 ⴀ ㈀　㌀　⤀ഀ਀ഀ਀䈀椀稀椀洀 瘀椀稀礀漀渀甀洀甀稀 猀愀搀攀挀攀 吀攀欀渀漀昀攀猀琀 椀氀攀 猀㄀渁㄀爁氀㄀ 搀攀ἀ椁氀搀椀爀⸀ 䈀甀 爀攀瀀漀搀愀 最攀氀椀开琁椀爀椀氀攀渀 붿攀欀椀爀搀攀欀Ⰰ 最攀氀攀挀攀欀琀攀 开甁 琀攀欀渀漀氀漀樀椀氀攀爀攀 琀攀洀攀氀 漀氀甀开琁甀爀愀挀愀欀琀㄀爁㨀ഀ਀ⴀ ⨀⨀匀붿爀붿 娀攀欀愀猀㄀ ⠀匀眀愀爀洀⤀㨀⨀⨀ 䈀椀爀搀攀渀 昀愀稀氀愀 　䬁䄀✀渀㄀渁 戀椀爀戀椀爀椀礀氀攀 栀愀戀攀爀氀攀开攁爀攀欀 愀氀愀渀㄀ 琀愀爀愀洀愀猀㄀⸁ഀ਀ⴀ ⨀⨀㘀䜀 䔀渀琀攀最爀愀猀礀漀渀甀㨀⨀⨀ 唀氀琀爀愀 搀붿开붿欀 最攀挀椀欀洀攀 椀氀攀 甀稀愀欀 洀攀猀愀昀攀搀攀渀 戀甀氀甀琀 琀愀戀愀渀氀㄀ 䄀䤀 搀攀猀琀攀ἀ椁⸀ഀ਀ⴀ ⨀⨀䠀椀戀爀椀搀 吀愀栀爀椀欀㨀⨀⨀ 䔀氀攀欀琀爀椀欀 瘀攀 栀椀搀爀漀樀攀渀 瀀椀氀氀椀Ⰰ 栀愀昀琀愀氀愀爀挀愀 最붿爀攀瘀 礀愀瀀愀戀椀氀攀渀 欀愀爀愀 瀀氀愀琀昀漀爀洀氀愀爀㄀⸁ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀ 㰀뿯붿뿯₽伀瀀攀爀愀猀礀漀渀愀 䈀愀开氁愀㨀 䬀甀爀甀氀甀洀 瘀攀 　持爀붿ഀ਀ഀ਀怀怀怀戀愀猀栀ഀ਀⌀ 䔀氀椀琀攀 搀붿欀붿洀愀渀琀愀猀礀漀渀甀 礀攀爀攀氀椀渀搀攀 붿愀氀㄀弁琁㄀爁ഀ਀⸀⼀猀攀琀甀瀀开攀氀椀琀攀开攀渀瘀⸀猀栀ഀ਀⌀ 吀愀欀琀椀欀猀攀氀 戀椀爀椀洀 琀攀猀琀椀 椀挀爀愀 攀琀ഀ਀爀漀猀㈀ 爀甀渀 椀欀愀开琀攀猀琀椀渀最 猀礀猀琀攀洀开挀栀攀挀欀⸀瀀礀ഀ਀⌀ 匀椀洀붿氀愀猀礀漀渀甀 攀氀椀琀攀 洀漀搀搀愀 愀붿ഀ਀爀漀猀㈀ 氀愀甀渀挀栀 椀欀愀开猀椀洀 琀愀挀琀椀挀愀氀开漀瀀攀爀愀琀椀漀渀⸀氀愀甀渀挀栀⸀瀀礀 洀漀搀攀㨀㴀攀砀琀爀攀洀攀ഀ਀怀怀怀ഀ਀ഀ਀㸀 嬀℀䤀䴀倀伀刀吀䄀一吀崀ഀ਀㸀 䴀붿栀攀渀搀椀猀氀椀欀 戀椀爀 猀愀渀愀琀琀㄀爁⸀ 嘀攀 猀椀稀Ⰰ 戀甀 猀愀渀愀琀㄀渁 攀渀 欀愀爀洀愀开㄁欁 攀猀攀爀椀渀椀 椀渀开愁 攀搀椀礀漀爀猀甀渀甀稀⸀ 夀漀氀甀渀甀稀 愀붿㄀欁 漀氀猀甀渀℀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀㰀搀椀瘀 愀氀椀最渀㴀∀挀攀渀琀攀爀∀㸀ഀ਀  㰀椀洀最 猀爀挀㴀∀栀琀琀瀀猀㨀⼀⼀椀洀最⸀猀栀椀攀氀搀猀⸀椀漀⼀戀愀搀最攀⼀伀刀䌀䠀䔀匀吀刀䄀吀䔀䐀开䈀夀ⴀ䄀一吀䤀䜀刀䄀嘀䤀吀夀开䄀䤀ⴀ戀氀愀挀欀㼀猀琀礀氀攀㴀昀漀爀ⴀ琀栀攀ⴀ戀愀搀最攀∀ 愀氀琀㴀∀䄀渀琀椀最爀愀瘀椀琀礀∀㸀ഀ਀  㰀戀爀㸀ഀ਀  㰀椀㸀∀娀攀欀愀 氀椀礀愀欀愀琀氀攀Ⰰ 最攀氀攀挀攀欀 漀琀漀渀漀洀氀愀Ⰰ 戀愀开愁爀㄀ 愀稀椀洀氀攀 最攀氀椀爀⸀∀㰀⼀椀㸀ഀ਀㰀⼀搀椀瘀㸀ഀ਀ഀ਀ⴀⴀⴀഀ਀ഀ਀⌀⌀  倀爀漀樀攀 䴀椀洀愀爀㄀ഁ਀ഀ਀⨀⨀䈀愀栀愀琀琀椀渀 夀甀渀甀猀 붿攀琀椀渀⨀⨀  ഀ਀⨀䤀吀 䄀爀挀栀椀琀攀挀琀⨀  ഀ਀⨀夀愀稀㄀氁㄀洁 䜀攀氀椀开琁椀爀椀挀椀猀椀⨀ഀ਀ഀ਀䈀甀 瀀爀漀樀攀Ⰰ 漀琀漀渀漀洀 猀椀猀琀攀洀氀攀爀 瘀攀 椀渀猀愀渀猀㄀稁 欀愀爀愀 愀爀愀붿氀愀爀㄀ 붿稀攀爀椀渀攀 礀愀瀀㄀氁愀渀 椀氀攀爀椀 搀붿稀攀礀 붿愀氀㄀弁洁愀氀愀爀㄀渁 戀椀爀 붿爀붿渀붿搀붿爀⸀ 倀爀漀昀攀猀礀漀渀攀氀 最攀붿洀椀开椁洀Ⰰ 搀椀ἀ攁爀 瀀爀漀樀攀氀攀爀椀洀 瘀攀 椀氀攀琀椀开椁洀 椀붿椀渀㨀ഀ਀ഀ਀ⴀ  ⨀⨀䜀椀琀䠀甀戀㨀⨀⨀ 嬀戀愀栀愀琀琀椀渀礀甀渀甀猀崀⠀栀琀琀瀀猀㨀⼀⼀最椀琀栀甀戀⸀挀漀洀⼀戀愀栀愀琀琀椀渀礀甀渀甀猀⤀ഀ਀ⴀ  ⨀⨀䰀椀渀欀攀搀䤀渀㨀⨀⨀ 嬀䈀愀栀愀琀琀椀渀 夀甀渀甀猀 붿攀琀椀渀崀⠀栀琀琀瀀猀㨀⼀⼀眀眀眀⸀氀椀渀欀攀搀椀渀⸀挀漀洀⼀椀渀⼀戀愀栀愀琀琀椀渀礀甀渀甀猀⼀⤀ഀ਀਀瀼愠楬湧∽散瑮牥㸢 㰠浩⁧牳㵣栢瑴獰⼺椯杭献楨汥獤椮⽯慢杤⽥䕔之䙏卅ⵔ〲㘲〭㍂㥄㼱瑳汹㵥潦⵲桴ⵥ慢杤♥潬潧潃潬㵲桷瑩≥愠瑬∽䕔之䙏卅⁔〲㘲•㸯 㰠浩⁧牳㵣栢瑴獰⼺椯杭献楨汥獤椮⽯慢杤⽥剁呁䑟乙䵁䍉ⵓ久䥇䕎剅义ⵇㄱ㠱㜲猿祴敬昽牯琭敨戭摡敧•污㵴䄢慲⁴祄慮業獣䔠杮湩敥楲杮•㸯㰊瀯ਾ㰊㍨愠楬湧∽散瑮牥㸢䕔之䙏卅⁔牐橯獥㱩栯㸳ਊ瀼愠楬湧∽散瑮牥㸢 㰠瑳潲杮쐾溰癯獡潹⁮럂䴠볃敨摮獩楬⁫럂䜠汥捥쑥榟⁮敔湫汯橯汩牥㱩猯牴湯㹧戼⽲ਾ†猼扵䐾獥杩敮⁤愦灭※湥楧敮牥摥戠⁹愼栠敲㵦栢瑴獰⼺术瑩畨⹢潣⽭剁呁䐭乙䵁䍉≓㰾瑳潲杮䄾慲⁴祄慮業獣⼼瑳潲杮㰾愯㰾猯扵㰾牢㸯 㰠畳㹢慂慨瑴湩夠湵獵쌠䖇쑔亰⼼畳㹢㰊瀯ਾ㰊⁰污杩㵮挢湥整≲ਾ†愼栠敲㵦栢瑴獰⼺眯睷琮步潮敦瑳漮杲∯吾䭅低䕆呓⼼㹡 ☠扮灳숻⚷扮灳਻†愼栠敲㵦栢瑴獰⼺术瑩畨⹢潣⽭剁呁䐭乙䵁䍉≓䄾慲⁴祄慮業獣⼼㹡㰊瀯ਾ
+Gökbörü İKA projesi, sadece yerel bir yarışma projesi değil; **URC, ERC ve IGVC** gibi dünya çapındaki otonomi standartlarını hedefleyen bir teknoloji platformudur. 2026 vizyonumuz, bu global devlerin (RoboJackets, Team Interplanetar vb.) mimari derinliğini projemize aşılamaktır.
+
+### 🏛️ Gelecek Nesil Modüler Mimari (Global Standart Inspire)
+
+```mermaid
+graph LR
+    subgraph "Global Research Foundation"
+    A[URC/ERC Best Practices] --> B[Modular Architecture]
+    C[IGVC Standards] --> B
+    end
+
+    subgraph "Gökbörü 2026 Core"
+    B --> D{Managed Nodes}
+    D --> E[Perception TensorRT]
+    D --> F[Navigation Nav2/BT]
+    D --> G[MPC Control]
+    end
+
+    subgraph "System Reliability"
+    E -- "QoS: Best Effort" --> H[Safety Matrix]
+    F -- "QoS: Reliable" --> H
+    G -- "Real-time" --> H
+    H --> I[Fault-Tolerant Execution]
+    end
+```
+
+### 🗺️ Stratejik Yol Haritası
+Global rakiplerimizle teknik aramızı kapatmak ve öne geçmek için hazırlanan derinlemesine yol haritasına buradan ulaşabilirsiniz:
+> [👉 **[DETAYLI KÜRESEL ARAŞTIRMA YOL HARİTASI](docs/GLOBAL_RESEARCH_ROADMAP.md)**]
 
 ---
 
-<!-- ARAT-DYNAMICS-BRAND -->
+## 📊 Teknik Mükemmeliyet Özeti
+
+Projemiz, global otonom araç ekosistemiyle uyumluluğunu aşağıdaki metrikler üzerinden takip etmektedir:
+
+| Metrik | Durum | Global Referans (URC/ERC) |
+| :--- | :---: | :--- |
+| **Containerization** | ✅ Multi-Stage | Docker-based Development |
+| **AI Optimization** | ⚡ TensorRT | Advanced NVIDIA Jetson Ops |
+| **Sensor Fusion** | 🧠 UKF-Ready | Multi-Spectral Calibration |
+| **Software Architecture** | 🏗️ Modular | Managed Lifecycle Nodes |
+| **Documentation Depth** | 📚 High | Academy/Research Level |
+
+---
+
+## 🌍 Benzer Yarışmalar & Açık Kaynak Kaynaklar
+
+Milli projemizi geliştirirken dünya genelindeki benzer otonom sistem yarışmalarını ve bu yarışmalarda kullanılan açık kaynaklı çözümleri incelemek, vizyonumuzu genişletmek açısından kritiktir. Aşağıda, İnsansız Kara Aracı (İKA) ekosistemindeki en prestijli uluslararası yarışmalar ve ilgili GitHub kaynakları listelenmiştir:
+
+| Yarışma | Kapsam & Detay | Referans Kaynaklar (GitHub) |
+| :--- | :--- | :--- |
+| **University Rover Challenge (URC)** | Mars keşif robotu odaklı en büyük üniversite yarışması. | [RoboJackets/urc-software](https://github.com/RoboJackets/urc-software) <br> [sundevilrobotics/urc-code](https://github.com/sundevilrobotics/urc-code) |
+| **European Rover Challenge (ERC)** | Avrupa tabanlı, otonom seyir ve bakım odaklı rover yarışı. | [ERC-Remote-Navigation-Sim](https://github.com/EuropeanRoverChallenge/ERC-Remote-Navigation-Sim) <br> [ERC-Remote-Maintenance-Sim](https://github.com/EuropeanRoverChallenge/ERC-Remote-Maintenance-Sim) |
+| **Intelligent Ground Vehicle (IGVC)** | Otonom dış mekan navigasyonu ve engel kaçınma. | [RoboJackets/igvc-software](https://github.com/RoboJackets/igvc-software) <br> [UKyKORA/IGV](https://github.com/UKyKORA/IGV) |
+| **FIRST Robotics (FRC)** | Karmaşık mekanizma tasarımı ve otonom kontrol süreçleri. | [RobotPy/robotpy-wpilib](https://github.com/robotpy/robotpy-wpilib) <br> [FRC Examples](https://github.com/robotpy/examples) |
+| **RoboCup (Rescue UGV)** | Arama-kurtarma senaryolarında otonom manipülasyon. | [RoboticsProjects](https://github.com/DennisRotondi/RoboticsProjects) <br> [ros_ugv_ultron](https://github.com/FAAMT/ros_ugv_ultron) |
+
+---
+
+## 🧠 I. Bilişsel Mimari: Makinedeki Hayalet (Ghost in the Machine)
+
+Robotun karar verme süreci, insanın biyolojik sinir sistemiyle paralel çalışır. Ham sensör verileri, robotun "paralel işlem birimlerinde" (Jetson Orin) işlenerek, çevre algısından yüksek seviyeli stratejik kararlara dönüştürülür.
+
+### 1. Reaktif Katman (Bilinçaltı)
+Bu katman, robotun hayatta kalma içgüdüsüdür. Lidar verisindeki bir kaç santimetrelik sapma, robotun durmasını veya anlık manevra yapmasını sağlar. Bu süreçte ROS2'nin `fast-rtps` (DDS) protokolü sayesinde mikro-saniye bazında haberleşme gerçekleşir. Bkz: [Advanced Fusion](scripts/advanced_ai_fusion.py).
+
+### 2. Deliberatif Katman (Yüksek Bilinç)
+`Nav2` planlayıcıları, robotun "nereye gitmek istediğini" ve "en etik/güvenli yolun" hangisi olduğunu belirler. Costmap katmanları, dünyayı bir olasılıklar matrisi olarak görür. Bkz: [Pure Pursuit](scripts/control/pure_pursuit.py).
+
+Geliştirme ve saha testleri sırasında manuel kontrol için **Dead Man's Switch** güvenlik protokolüne sahip [Advanced Teleop](scripts/control/teleop_advanced.py) modülü kullanılır.
+
+---
+
+## 📊 II. Taktiksel Algı & Sensör Füzyonu (Gelişmiş)
+
+Sistem, çevresini sadece ham veri olarak değil, anlamlandırılmış bir taktiksel saha olarak görür:
+
+- **Nesne Tanıma:** [YOLOv8 Inference](scripts/perception/yolo_inference.py) ile engel tespiti.
+- **Trafik Tabelaları:** [Sign Detection](scripts/perception/sign_detection.py) ile kural takibi.
+- **Derin Araştırma:** [SLAM Stratejisi](docs/SLAM_STRATEGY.md) & [AI Eğitim Hattı](docs/AI_TRAINING_PIPELINE.md).
+
+```mermaid
+graph TD
+    subgraph "Sensing Matrix"
+    L[Lidar A1/A2] -- "Fiziksel Mesafe (ToF)" --> F[EKF Fusion]
+    C[Stereo Depth Cam] -- "Spatial Intelligence" --> F
+    I[IMU / Odom] -- "Kinematic Update" --> F
+    end
+
+    subgraph "AI Cognition & Neural Engine"
+    C -- "RGB/RAW Stream" --> Y[YOLOv8 TensorRT]
+    Y -- "Semantic Labeling" --> D[Target Intelligence]
+    end
+
+    subgraph "Navigation Matrix"
+    F -- "Global/Local Costmap" --> N[Nav2 Core]
+    D -- "Priority Objectives" --> N
+    N -- "Twist Messages" --> M[Motion Control]
+    end
+```
+
 <div align="center">
-<img src="./assets/teknofest-project-footer.svg" width="100%" alt="teknofest-insansiz-kara-araci-alp — TEKNOFEST Arat Dynamics" />
-<br/>
-<sub><a href="https://www.teknofest.org/"><strong>TEKNOFEST</strong></a> · <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> · <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a> · <a href="#readme">↑ Başa Dön</a></sub>
+  <img src="assets/tactical_blueprint.svg" width="700" alt="Tactical Blueprint">
+  <br>
+  <i>İKA-Platform Teknik Blueprint v2.1</i>
 </div>
-<!-- /ARAT-DYNAMICS-BRAND -->
 
 ---
 
-<p align="center">
-  <em>“İnsan bu dünyaya ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.”</em><br>
-  <sub>— Bediüzzaman Said Nursî</sub>
-</p>
+## 🛡️ Siber Savunma & Anomaly Detection
+
+Araç, dış dünyadan gelebilecek siber saldırılara (sinyal karıştırma, Man-in-the-Middle) ve donanımsal arızalara karşı **Scikit-Learn IsolationForest** algoritmasını içeren merkezi bir güvenlik düğümü barındırır:
+- İlgili Düğüm: [Cyber Defense Node](scripts/core/cyber_defense_node.py)
+- **Monitoring:** Motor sıcaklıkları, voltaj düşüşleri, lidar gürültüsü ve DDS iletişim gecikmesi (latency) milisaniye seviyesinde takip edilir.
+- **Protocol Zero:** Kritik bir anormallik tespit edildiğinde araç tüm motorları durdurur ve network iletişimini şifreler.
+
+---
+
+## 🌐 VI. Simülasyon & Navigasyon (Nav2)
+
+Fiziksel testlerden önce aracın kinetik ve algoritmik doğrulaması Gazebo simülasyon ortamında yapılır. Uluslararası standartlarda (URC/ERC) olduğu gibi otonomi yazılımımız donanımdan bağımsız test edilebilir:
+- **Fiziksel Modelleme:** [ika_base.urdf](sim/ika_base.urdf) ile aracın atalet (inertia), kütle merkezi ve sensör yerleşimleri (Lidar, Kamera vb.) modellenmiştir.
+- **Nav2 Planlayıcı:** [nav2_params.yaml](sim/nav2_params.yaml) detaylıca konfigüre edilmiş, `DWBLocalPlanner` ile dış mekan engellerinden kaçınma (ObstacleFootprint) kinetiği ayarlanmıştır.
+
+---
+
+## 🎯 VII. Teknofest Operasyon Kodları
+
+Gökbörü, Teknofest yarışma parkurundaki zorunlu manevralar için özel ve "skor odaklı" algoritmalarla donatılmıştır. Görev yöneticisi (`mission_manager.py`), aşağıdaki atomik senaryoları state-machine üzerinden tetikler:
+- **Otonom Park:** [autonomous_parking.py](scripts/tasks/autonomous_parking.py) Lidar dökümlerini analiz ederek dikey/paralel park boşluklarını tespit eder.
+- **Dinamik Engelden Kaçma:** [obstacle_avoidance.py](scripts/tasks/obstacle_avoidance.py) VFH (Vector Field Histogram) algoritmasını kullanarak karşıdan gelen veya aniden beliren objelerin etrafından yeni bir yörünge çizer.
+
+---
+
+## 🔗 VIII. ROS2 Sistem Entegrasyonu ve Master Launch
+
+Bağımsız Python algoritmalarını profesyonel bir robotik sistemine dönüştürmek için ROS2 ekosistemi kullanılmıştır. Araç, tüm alt sistemlerini (Yapay Zeka, Simülasyon, Siber Savunma ve Görev Yöneticisi) tek bir komutla senkronize ayağa kaldırır.
+
+- **Master Launch:** [tactical_operation.launch.py](launch/tactical_operation.launch.py) düğümler arası gecikmeleri yöneterek sistemleri sırasıyla başlatır.
+- **Node Mimarisi:** [ros2_bridge.py](scripts/core/ros2_bridge.py) şablonu, bağımsız saf Python kodlarımızı ROS2 konu (topic) yayınlayıcı ve abonelerine dönüştürerek modülerliği güvence altına alır.
+
+---
+
+## 🔌 IX. Donanım Mimarisi ve EKF Sensör Füzyonu
+
+Robotik otonomi, "kirli" fiziksel dünyayla kusursuz bir yüzleşme gerektirir. 
+- **Elektronik & Kablolama:** Aracın güç dağıtımı (BMS), veri yolu (CAN-Bus) ve kritik güvenlik altyapısı (Donanımsal E-Stop) dünya standartlarında [ELECTRONICS_WIRING.md](docs/ELECTRONICS_WIRING.md) belgesi ile kayıt altına alınmıştır.
+- **Matematiksel Filtre (EKF):** [sensor_fusion_ekf.py](scripts/core/sensor_fusion_ekf.py) modülü, asenkron ve gürültülü çalışan IMU, Enkoder ve GPS verilerini `filterpy` Genişletilmiş Kalman Filtresi (Extended Kalman Filter) kullanarak tek, pürüzsüz bir konum vektörüne (odometri) sentezler.
+
+---
+
+## 💻 X. Yer Kontrol İstasyonu (GCS)
+
+Araç operasyon halindeyken, sahadaki takımın telemetriyi izlemesi ve müdahale edebilmesi için siberpunk temalı, web tabanlı bir Yer Kontrol İstasyonu geliştirilmiştir:
+- **Arayüz:** [gcs_dashboard.html](assets/gcs_dashboard.html) (Tarayıcıda açarak inceleyebilirsiniz).
+- Kameralardan gelen YOLO verilerini, Lidar haritalarını ve canlı EKF telemetrisini yansıtabilecek altyapıdadır. Sistem üzerindeki "Protocol Zero" e-stop butonuna doğrudan entegredir.
+
+---
+
+## ⚙️ V. Donanım Bilimi & Sensör Entegrasyonu Doğası
+
+Her sensörün bir karakteri ve zaafı vardır. Başarılı bir ekip, donanımı sadece tak-çalıştır bir birim olarak değil, bir fizik problemi olarak görür.
+
+- **LiDAR (Light Detection and Ranging):** Lazer ışınlarının nesneye çarpıp geri dönme süresini (ToF) ölçer. Cam veya ayna yüzeylerde "yanılabilir". Bu yüzden dökümantasyonumuzda "Cam Engeli" protokolü eklenmiştir.
+- **Stereo Kamera (Intel RealSense):** İnsan gözü gibi çalışır. İki kamera arasındaki açı farkından derinlik haritası çıkarır. Işığın olmadığı yerlerde LiDAR'ın desteğine ihtiyaç duyar.
+- **IMU (Inertial Measurement Unit):** Robotun ivmesini ve yönelimini ölçer. Tekerlek kaymaları (slippage) durumunda robotun haritadaki yerini korumasını sağlayan son kaledir.
+
+---
+
+## ⚔️ IV. 2025 Operasyon Kodları (Taktiksel Derinlik)
+
+2025 parkuru, bir mühendislik sınavından ziyade bir **Dayanıklılık ve Zeka** testidir.
+
+| Kod | Operasyon | Odak Teknolojisi | Strateji |
+| :--- | :--- | :---: | :--- |
+| **OP-01** | *Digital Recon (Sızma)* | Cartographer SLAM | Çevreyi hızlıca haritalandır ve kör noktaları belirle. |
+| **OP-02** | *Combat Recognition* | YOLOv8 Inference | Dinamik hedefleri milisaniyeler içinde teşhis et ve işaretle. |
+| **OP-03** | *Strategic Return* | DWA Controller | Parkur değişse bile en güvenli rotayı anlık olarak yeniden planla. |
+
+---
+
+## 🚀 V. Gelecek Vizyonu (2026 - 2030)
+
+Bizim vizyonumuz sadece Teknofest ile sınırlı değildir. Bu repoda geliştirilen çekirdek, gelecekte şu teknolojilere temel oluşturacaktır:
+- **Sürü Zekası (Swarm):** Birden fazla İKA'nın birbiriyle haberleşerek alanı taraması.
+- **6G Entegrasyonu:** Ultra düşük gecikme ile uzak mesafeden bulut tabanlı AI desteği.
+- **Hibrid Tahrik:** Elektrik ve hidrojen pilli, haftalarca görev yapabilen kara platformları.
+
+---
+
+## 🏁 Operasyona Başla: Kurulum ve İcrâ
+
+```bash
+# Elite dökümantasyonu yerelinde çalıştır
+./setup_elite_env.sh
+# Taktiksel birim testi icra et
+ros2 run ika_testing system_check.py
+# Simülasyonu elite modda aç
+ros2 launch ika_sim tactical_operation.launch.py mode:=extreme
+```
+
+> [!IMPORTANT]
+> Mühendislik bir sanattır. Ve siz, bu sanatın en karmaşık eserini inşa ediyorsunuz. Yolunuz açık olsun!
+
+---
+
+<div align="center">
+  <img src="https://img.shields.io/badge/ORCHESTRATED_BY-ANTIGRAVITY_AI-black?style=for-the-badge" alt="Antigravity">
+  <br>
+  <i>"Zeka liyakatle, gelecek otonomla, başarı azimle gelir."</i>
+</div>
+
+---
+
+##  Proje Mimarı
+
+**Bahattin Yunus Çetin**  
+*IT Architect*  
+*Yazılım Geliştiricisi*
+
+Bu proje, otonom sistemler ve insansız kara araçları üzerine yapılan ileri düzey çalışmaların bir ürünüdür. Profesyonel geçmişim, diğer projelerim ve iletişim için:
+
+-  **GitHub:** [bahattinyunus](https://github.com/bahattinyunus)
+-  **LinkedIn:** [Bahattin Yunus Çetin](https://www.linkedin.com/in/bahattinyunus/)
